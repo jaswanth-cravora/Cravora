@@ -4,661 +4,2750 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#087f5b">
+
 <title>CRAVORA — Every Craving, Delivered</title>
 
 <style>
+
 :root {
   --green: #087f5b;
   --dark: #111111;
   --light: #f5f8f6;
   --white: #ffffff;
   --muted: #6b7280;
+  --border: #e5e7eb;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: var(--light);
   color: var(--dark);
+  overflow-x: hidden;
 }
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
 header {
   background: white;
-  padding: 16px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
   box-shadow: 0 2px 12px #00000012;
 }
+
+
+/* =====================================================
+   TOP HEADER
+===================================================== */
+
+.top-header {
+  min-height: 82px;
+  padding: 14px 5%;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
 .logo {
-  font-size: 29px;
+  font-size: 30px;
   font-weight: 900;
   letter-spacing: -1px;
+  white-space: nowrap;
 }
-.crav { color: var(--green); }
-.ora { color: black; }
-nav { display: flex; gap: 8px; flex-wrap: wrap; }
-button {
-  cursor: pointer;
+
+.crav {
+  color: var(--green);
+}
+
+.ora {
+  color: #111111;
+}
+
+
+/* =====================================================
+   LOCATION + SEARCH
+===================================================== */
+
+.search-section {
+  flex: 1;
+  max-width: 850px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+
+  background: white;
+
+  box-shadow: 0 2px 8px #0000000c;
+}
+
+
+/* LOCATION */
+
+.location-box {
+  min-width: 220px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 18px;
+
+  color: #555;
+  font-size: 16px;
+}
+
+.location-icon {
+  font-size: 20px;
+}
+
+.location-arrow {
+  margin-left: auto;
+  font-size: 11px;
+  color: #777;
+}
+
+
+/* DIVIDER */
+
+.search-divider {
+  width: 1px;
+  height: 34px;
+  background: #dddddd;
+}
+
+
+/* SEARCH */
+
+.search-box {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 0 18px;
+}
+
+.search-icon {
+  font-size: 25px;
+  color: #777;
+}
+
+.search-box input {
+  width: 100%;
+
   border: none;
-  border-radius: 8px;
-  padding: 11px 16px;
-  font-weight: bold;
+  outline: none;
+
+  font-size: 16px;
+
+  margin: 0;
+  padding: 0;
 }
-nav button {
+
+.search-box input::placeholder {
+  color: #777;
+}
+
+
+/* =====================================================
+   ACCOUNT
+===================================================== */
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  white-space: nowrap;
+}
+
+.account button {
   background: transparent;
-  color: #222;
+  color: #444;
+
+  font-size: 16px;
+  font-weight: normal;
+
+  padding: 8px;
 }
-nav button:hover { background: #e7f5ef; color: var(--green); }
-.primary {
+
+.account button:hover {
+  color: var(--green);
+}
+
+
+/* =====================================================
+   SECOND NAVIGATION
+===================================================== */
+
+.main-navigation {
+  height: 112px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 55px;
+
+  border-top: 1px solid #f0f0f0;
+
+  background: white;
+}
+
+
+/* NAV ITEM */
+
+.nav-item {
+  height: 112px;
+  min-width: 110px;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border: none;
+  background: transparent;
+
+  color: #555;
+
+  cursor: pointer;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition: 0.2s;
+}
+
+.nav-item:hover {
+  color: var(--green);
+}
+
+
+/* ICON */
+
+.nav-circle {
+  width: 55px;
+  height: 55px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f4f6f5;
+
+  font-size: 24px;
+
+  transition: 0.2s;
+}
+
+
+/* ACTIVE */
+
+.nav-item.active {
+  color: var(--green);
+}
+
+.nav-item.active .nav-circle {
+  background: #e3f4ec;
+}
+
+.nav-item.active::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 100px;
+  height: 3px;
+
   background: var(--green);
-  color: white;
+
+  border-radius: 3px 3px 0 0;
 }
-.primary:hover { background: #056647; }
-section { padding: 35px 5%; }
-.page { display: none; }
-.page.active { display: block; }
+
+
+/* =====================================================
+   PAGE CONTAINER
+===================================================== */
+
+#pageContainer {
+  position: relative;
+
+  width: 100%;
+  min-height: 700px;
+
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   PAGE SYSTEM
+===================================================== */
+
+.page {
+  display: block;
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  min-height: 700px;
+
+  padding: 35px 5%;
+
+  background: var(--light);
+
+  transform: translateX(100%);
+
+  visibility: hidden;
+
+  transition:
+    transform 0.45s ease-in-out,
+    visibility 0s linear 0.45s;
+
+  z-index: 1;
+}
+
+
+/* ACTIVE PAGE */
+
+.page.active {
+  transform: translateX(0);
+
+  visibility: visible;
+
+  transition:
+    transform 0.45s ease-in-out,
+    visibility 0s linear 0s;
+
+  z-index: 2;
+}
+
+
+/* PAGE MOVING LEFT */
+
+.page.slide-left {
+  transform: translateX(-100%);
+  visibility: visible;
+  z-index: 1;
+}
+
+
+/* PAGE COMING FROM RIGHT */
+
+.page.slide-right {
+  transform: translateX(100%);
+  visibility: visible;
+  z-index: 3;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
 .hero {
-  background: linear-gradient(120deg,#e1f5eb,#ffffff);
+  background: linear-gradient(
+    120deg,
+    #e1f5eb,
+    #ffffff
+  );
+
   border-radius: 18px;
+
   padding: 55px 25px;
+
   text-align: center;
+
   margin-bottom: 30px;
 }
-.hero h1 { font-size: clamp(32px,5vw,55px); margin-bottom: 12px; }
-.hero p { color: #555; font-size: 17px; }
-.section-title { margin-bottom: 22px; font-size: 27px; }
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 55px);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #555;
+  font-size: 17px;
+}
+
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.section-title {
+  margin-bottom: 22px;
+  font-size: 27px;
+}
+
+
+/* =====================================================
+   CUISINE GRID
+===================================================== */
+
 .cuisine-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+
   gap: 22px;
 }
+
+
+/* CUISINE CARD */
+
 .cuisine-card {
   background: white;
+
   border-radius: 15px;
+
   overflow: hidden;
+
   box-shadow: 0 4px 15px #00000010;
+
   cursor: pointer;
-  transition: .2s;
+
+  transition: 0.2s;
 }
-.cuisine-card:hover { transform: translateY(-5px); }
+
+.cuisine-card:hover {
+  transform: translateY(-5px);
+}
+
+
+/* IMAGE */
+
 .cuisine-card img {
   width: 100%;
   height: 185px;
+
   object-fit: cover;
+
   display: block;
+
   background: #e5eee9;
 }
+
+
+/* IMAGE FALLBACK */
+
 .image-fallback {
   height: 185px;
+
   display: none;
-  background: linear-gradient(135deg,#d9f0e5,#edf5ef);
+
+  background:
+    linear-gradient(
+      135deg,
+      #d9f0e5,
+      #edf5ef
+    );
+
   color: var(--green);
+
   align-items: center;
   justify-content: center;
+
   text-align: center;
+
   padding: 15px;
+
   font-weight: bold;
 }
-.cuisine-info { padding: 18px; }
-.cuisine-info h3 { margin-bottom: 8px; }
-.cuisine-info p { color: var(--muted); font-size: 14px; }
+
+
+/* CUISINE INFO */
+
+.cuisine-info {
+  padding: 18px;
+}
+
+.cuisine-info h3 {
+  margin-bottom: 8px;
+}
+
+.cuisine-info p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   TOOLBAR
+===================================================== */
+
 .toolbar {
   display: flex;
   gap: 10px;
+
   flex-wrap: wrap;
+
   margin-bottom: 22px;
 }
-input, textarea, select {
+
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+input,
+textarea,
+select {
   width: 100%;
+
   padding: 12px;
+
   border: 1px solid #d5ddd8;
+
   border-radius: 8px;
+
   margin: 7px 0 14px;
+
   font: inherit;
+
+  outline: none;
 }
-.toolbar input { max-width: 400px; margin: 0; }
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--green);
+}
+
+.toolbar input {
+  max-width: 400px;
+
+  margin: 0;
+}
+
+
+/* =====================================================
+   FOOD GRID
+===================================================== */
+
 .food-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(210px, 1fr));
+
   gap: 17px;
 }
+
+
+/* FOOD CARD */
+
 .food-card {
   background: white;
+
   padding: 18px;
+
   border-radius: 13px;
+
   box-shadow: 0 3px 12px #0000000c;
 }
-.food-card h3 { margin-bottom: 9px; }
-.food-card p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
-.price { color: var(--green); font-weight: bold; margin-bottom: 12px; }
-.food-card button { width: 100%; }
+
+.food-card h3 {
+  margin-bottom: 9px;
+}
+
+.food-card p {
+  color: var(--muted);
+
+  font-size: 14px;
+
+  margin-bottom: 12px;
+}
+
+.price {
+  color: var(--green);
+
+  font-weight: bold;
+
+  margin-bottom: 12px;
+}
+
+.food-card button {
+  width: 100%;
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+button {
+  cursor: pointer;
+
+  border: none;
+
+  border-radius: 8px;
+
+  padding: 11px 16px;
+
+  font-weight: bold;
+
+  transition: 0.2s;
+}
+
+.primary {
+  background: var(--green);
+
+  color: white;
+}
+
+.primary:hover {
+  background: #056647;
+}
+
+
+/* =====================================================
+   PANELS
+===================================================== */
+
 .panel {
   background: white;
+
   padding: 23px;
+
   border-radius: 14px;
+
   margin-bottom: 18px;
+
   box-shadow: 0 3px 12px #0000000b;
 }
-.panel h3 { margin-bottom: 15px; }
+
+.panel h3 {
+  margin-bottom: 15px;
+}
+
+
+/* =====================================================
+   ROW ITEM
+===================================================== */
+
 .row-item {
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
+
   gap: 12px;
+
   padding: 13px 0;
+
   border-bottom: 1px solid #eee;
 }
-.total { font-size: 21px; font-weight: bold; margin: 18px 0; }
-.muted { color: var(--muted); }
+
+
+/* =====================================================
+   TOTAL
+===================================================== */
+
+.total {
+  font-size: 21px;
+
+  font-weight: bold;
+
+  margin: 18px 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+
+/* =====================================================
+   PAYMENT
+===================================================== */
+
 .payment-option {
   display: block;
+
   padding: 12px;
+
   border: 1px solid #ddd;
+
   border-radius: 9px;
+
   margin: 8px 0;
 }
-.payment-option input { width: auto; margin: 0 8px 0 0; }
+
+.payment-option input {
+  width: auto;
+
+  margin: 0 8px 0 0;
+}
+
+
+/* =====================================================
+   LEADERSHIP
+===================================================== */
+
 .leaders {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+
   gap: 20px;
 }
+
 .leader {
   background: #fff;
+
   text-align: center;
+
   border-radius: 15px;
+
   padding: 32px 15px;
+
   border: 1px solid #e6eee9;
 }
-.leader h2 { font-size: 22px; margin: 12px 0; }
+
+.leader h2 {
+  font-size: 22px;
+
+  margin: 12px 0;
+}
+
 .leader .initial {
   background: #e3f4eb;
+
   color: var(--green);
+
   width: 75px;
   height: 75px;
+
   display: grid;
+
   place-items: center;
+
   border-radius: 50%;
+
   margin: auto;
+
   font-size: 27px;
+
   font-weight: bold;
 }
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
 footer {
   background: #111;
+
   color: white;
+
   padding: 30px 5%;
+
   text-align: center;
 }
-footer p { margin: 9px 0; color: #ddd; }
-footer button { margin-top: 12px; }
+
+footer p {
+  margin: 9px 0;
+
+  color: #ddd;
+}
+
+footer button {
+  margin-top: 12px;
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
 #toast {
   position: fixed;
+
   bottom: 20px;
   left: 50%;
+
   transform: translateX(-50%);
+
   background: #111;
+
   color: white;
+
   padding: 13px 20px;
+
   border-radius: 9px;
+
   display: none;
-  z-index: 30;
+
+  z-index: 300;
 }
-@media(max-width:600px) {
-  header { justify-content: center; }
-  nav { justify-content: center; }
-  nav button { padding: 9px; font-size: 13px; }
-  section { padding: 25px 4%; }
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width: 900px) {
+
+  .top-header {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .search-section {
+    order: 3;
+    width: 100%;
+    max-width: none;
+  }
+
+  .account {
+    margin-left: auto;
+  }
+
+  .main-navigation {
+    gap: 15px;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 0 15px;
+  }
+
+  .nav-item {
+    min-width: 90px;
+  }
+
 }
+
+
+@media(max-width: 600px) {
+
+  .logo {
+    font-size: 27px;
+  }
+
+  .top-header {
+    padding: 12px 4%;
+    gap: 12px;
+  }
+
+  .location-box {
+    min-width: 135px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .search-box {
+    padding: 0 10px;
+  }
+
+  .account {
+    gap: 5px;
+  }
+
+  .account button {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .main-navigation {
+    height: 95px;
+  }
+
+  .nav-item {
+    height: 95px;
+    min-width: 75px;
+    font-size: 13px;
+  }
+
+  .nav-circle {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+
+  .nav-item.active::after {
+    width: 70px;
+  }
+
+  .page {
+    padding: 25px 4%;
+    min-height: 650px;
+  }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media(prefers-reduced-motion: reduce) {
+
+  .page {
+    transition: none;
+  }
+
+  .cuisine-card {
+    transition: none;
+  }
+
+}
+
 </style>
 </head>
 
+
 <body>
 
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
 <header>
-  <div class="logo">
-    <span class="crav">CRAV</span><span class="ora">ORA</span>
+
+  <!-- TOP HEADER -->
+
+  <div class="top-header">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+      <span class="crav">CRAV</span><span class="ora">ORA</span>
+    </div>
+
+
+    <!-- LOCATION + SEARCH -->
+
+    <div class="search-section">
+
+      <div class="location-box">
+
+        <span class="location-icon">📍</span>
+
+        <span>Visakhapatnam</span>
+
+        <span class="location-arrow">▼</span>
+
+      </div>
+
+
+      <div class="search-divider"></div>
+
+
+      <div class="search-box">
+
+        <span class="search-icon">⌕</span>
+
+        <input
+          type="search"
+          id="globalSearch"
+          placeholder="Search for restaurant, cuisine or a dish"
+        >
+
+      </div>
+
+    </div>
+
+
+    <!-- ACCOUNT -->
+
+    <div class="account">
+
+      <button onclick="showPage('profile')">
+        Log in
+      </button>
+
+      <button onclick="showPage('profile')">
+        Sign up
+      </button>
+
+    </div>
+
   </div>
-  <nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('profile')">Profile</button>
-    <button onclick="showPage('cart')">Cart (<span id="cartCount">0</span>)</button>
-    <button onclick="showPage('orders')">Orders</button>
-    <button onclick="showPage('tracking')">Tracking</button>
+
+
+  <!-- SECOND NAVIGATION -->
+
+  <nav class="main-navigation">
+
+
+    <!-- HOME -->
+
+    <button
+      class="nav-item active"
+      id="nav-home"
+      onclick="showPage('home')"
+    >
+
+      <div class="nav-circle">
+        ⌂
+      </div>
+
+      <span>Home</span>
+
+    </button>
+
+
+    <!-- PROFILE -->
+
+    <button
+      class="nav-item"
+      id="nav-profile"
+      onclick="showPage('profile')"
+    >
+
+      <div class="nav-circle">
+        👤
+      </div>
+
+      <span>Profile</span>
+
+    </button>
+
+
+    <!-- CART -->
+
+    <button
+      class="nav-item"
+      id="nav-cart"
+      onclick="showPage('cart')"
+    >
+
+      <div class="nav-circle">
+        🛒
+      </div>
+
+      <span>
+        Cart (<span id="cartCount">0</span>)
+      </span>
+
+    </button>
+
+
+    <!-- ORDERS -->
+
+    <button
+      class="nav-item"
+      id="nav-orders"
+      onclick="showPage('orders')"
+    >
+
+      <div class="nav-circle">
+        📦
+      </div>
+
+      <span>Orders</span>
+
+    </button>
+
+
+    <!-- TRACKING -->
+
+    <button
+      class="nav-item"
+      id="nav-tracking"
+      onclick="showPage('tracking')"
+    >
+
+      <div class="nav-circle">
+        📍
+      </div>
+
+      <span>Tracking</span>
+
+    </button>
+
+
   </nav>
+
 </header>
 
-<!-- HOME -->
-<section id="home" class="page active">
-  <div class="hero">
-    <h1><span class="crav">CRAV</span><span class="ora">ORA</span></h1>
-    <p><strong>Every Craving, Delivered.</strong></p>
-    <p style="margin-top:12px">Discover flavours from around the world.</p>
-  </div>
 
-  <h2 class="section-title">Explore Our Cuisines</h2>
 
-  <div class="cuisine-grid">
+<!-- =====================================================
+     PAGE CONTAINER
+===================================================== -->
 
-    <article class="cuisine-card" onclick="openCuisine('Indian')">
-      <img src="./images/indian-cuisine.jpg"
-           alt="Indian Cuisine"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <div class="image-fallback">Indian Cuisine<br>Image not loading</div>
-      <div class="cuisine-info">
-        <h3>Indian Cuisine</h3>
-        <p>Biryanis, curries, South Indian food and more.</p>
-      </div>
-    </article>
+<div id="pageContainer">
 
-    <article class="cuisine-card" onclick="openCuisine('Thai')">
-      <img src="./images/thai-cuisine.jpg"
-           alt="Thai Cuisine"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <div class="image-fallback">Thai Cuisine<br>Image not loading</div>
-      <div class="cuisine-info">
-        <h3>Thai Cuisine</h3>
-        <p>Discover delicious Thai flavours and classics.</p>
-      </div>
-    </article>
 
-    <article class="cuisine-card" onclick="openCuisine('Japanese')">
-      <img src="./images/japanese-cuisine.jpg"
-           alt="Japanese Cuisine"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <div class="image-fallback">Japanese Cuisine<br>Image not loading</div>
-      <div class="cuisine-info">
-        <h3>Japanese Cuisine</h3>
-        <p>Sushi, ramen, tempura and Japanese favourites.</p>
-      </div>
-    </article>
+  <!-- ===================================================
+       HOME
+  ==================================================== -->
 
-    <article class="cuisine-card" onclick="openCuisine('Korean')">
-      <img src="./images/korean-cuisine.jpg"
-           alt="Korean Cuisine"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <div class="image-fallback">Korean Cuisine<br>Image not loading</div>
-      <div class="cuisine-info">
-        <h3>Korean Cuisine</h3>
-        <p>Enjoy popular Korean street food and meals.</p>
-      </div>
-    </article>
+  <section id="home" class="page active">
 
-  </div>
-</section>
+    <div class="hero">
 
-<!-- CUISINE MENU -->
-<section id="menu" class="page">
-  <button onclick="showPage('home')">← All Cuisines</button>
-  <h2 class="section-title" id="menuTitle" style="margin-top:22px"></h2>
-  <div class="toolbar">
-    <input id="searchFood" type="search"
-      placeholder="Search food..." oninput="renderMenu()">
-  </div>
-  <div id="foodList" class="food-grid"></div>
-</section>
+      <h1>
+        <span class="crav">CRAV</span><span class="ora">ORA</span>
+      </h1>
 
-<!-- PROFILE -->
-<section id="profile" class="page">
-  <h2 class="section-title">Customer Profile</h2>
-  <div class="panel">
-    <h3>Your Details</h3>
-    <label>Full Name</label>
-    <input id="customerName" placeholder="Enter your name">
-    <label>Email Address</label>
-    <input id="customerEmail" type="email" placeholder="Enter your email">
-    <label>Phone Number</label>
-    <input id="customerPhone" type="tel" placeholder="Enter phone number">
-    <label>Delivery Address</label>
-    <textarea id="customerAddress" rows="3" placeholder="Enter delivery address"></textarea>
-    <button class="primary" onclick="saveProfile()">Save Profile</button>
-  </div>
-</section>
+      <p>
+        <strong>Every Craving, Delivered.</strong>
+      </p>
 
-<!-- CART -->
-<section id="cart" class="page">
-  <h2 class="section-title">Your Cart</h2>
-  <div class="panel">
-    <div id="cartItems"></div>
-    <div class="total" id="cartTotal">Total: ₹0</div>
-    <button class="primary" onclick="showPage('checkout')">Proceed to Checkout</button>
-    <button onclick="clearCart()">Clear Cart</button>
-  </div>
-</section>
+      <p style="margin-top:12px">
+        Discover flavours from around the world.
+      </p>
 
-<!-- CHECKOUT -->
-<section id="checkout" class="page">
-  <h2 class="section-title">Checkout</h2>
-  <div class="panel">
-    <h3>Delivery Information</h3>
-    <p id="checkoutAddress" class="muted">Please save your profile address first.</p>
-    <button onclick="showPage('profile')">Edit Profile</button>
-  </div>
-  <div class="panel">
-    <h3>Choose Payment Method</h3>
-    <label class="payment-option">
-      <input type="radio" name="payment" value="PhonePe" checked> PhonePe
-    </label>
-    <label class="payment-option">
-      <input type="radio" name="payment" value="Google Pay"> Google Pay
-    </label>
-    <label class="payment-option">
-      <input type="radio" name="payment" value="Cravora Wallet"> Cravora Wallet
-    </label>
-    <label class="payment-option">
-      <input type="radio" name="payment" value="Cash on Delivery"> Cash on Delivery
-    </label>
-    <div class="total" id="checkoutTotal">Total: ₹0</div>
-    <button class="primary" onclick="placeOrder()">Place Demo Order</button>
-    <p class="muted" style="margin-top:12px;font-size:13px">
-      Demo checkout only. No real payment will be processed.
-    </p>
-  </div>
-</section>
-
-<!-- ORDERS -->
-<section id="orders" class="page">
-  <h2 class="section-title">My Orders</h2>
-  <div id="orderList"></div>
-</section>
-
-<!-- TRACKING -->
-<section id="tracking" class="page">
-  <h2 class="section-title">Delivery Tracking</h2>
-  <div class="panel">
-    <h3>Track Your Cravora Order</h3>
-    <div style="background:#e5f4ec;padding:35px;text-align:center;border-radius:12px">
-      <div style="font-size:45px">📍 🛵 📦</div>
-      <h3 style="margin-top:12px">Delivery Tracking</h3>
-      <p class="muted">Your order status will appear here.</p>
     </div>
-    <p id="trackingStatus" style="margin-top:20px">No active demo order.</p>
-    <p class="muted" style="font-size:13px;margin-top:8px">
-      This is a visual demo. Live delivery location requires a connected
-      delivery app and GPS backend.
-    </p>
-  </div>
-</section>
 
-<!-- LEADERSHIP -->
-<section id="leadership" class="page">
-  <h2 class="section-title" style="text-align:center">Cravora Leadership</h2>
-  <div class="leaders">
-    <div class="leader">
-      <div class="initial">TJ</div>
-      <h2>T. JASWANTH REDDY</h2>
-      <p class="crav"><strong>FOUNDER</strong></p>
+
+    <h2 class="section-title">
+      Explore Our Cuisines
+    </h2>
+
+
+    <div class="cuisine-grid">
+
+
+      <!-- INDIAN -->
+
+      <article
+        class="cuisine-card"
+        onclick="openCuisine('Indian')"
+      >
+
+        <img
+          src="./images/indian-cuisine.jpg"
+          alt="Indian Cuisine"
+          onerror="
+            this.style.display='none';
+            this.nextElementSibling.style.display='flex'
+          "
+        >
+
+        <div class="image-fallback">
+          Indian Cuisine<br>
+          Image not loading
+        </div>
+
+        <div class="cuisine-info">
+
+          <h3>Indian Cuisine</h3>
+
+          <p>
+            Biryanis, curries, South Indian food and more.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- THAI -->
+
+      <article
+        class="cuisine-card"
+        onclick="openCuisine('Thai')"
+      >
+
+        <img
+          src="./images/thai-cuisine.jpg"
+          alt="Thai Cuisine"
+          onerror="
+            this.style.display='none';
+            this.nextElementSibling.style.display='flex'
+          "
+        >
+
+        <div class="image-fallback">
+          Thai Cuisine<br>
+          Image not loading
+        </div>
+
+        <div class="cuisine-info">
+
+          <h3>Thai Cuisine</h3>
+
+          <p>
+            Discover delicious Thai flavours and classics.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- JAPANESE -->
+
+      <article
+        class="cuisine-card"
+        onclick="openCuisine('Japanese')"
+      >
+
+        <img
+          src="./images/japanese-cuisine.jpg"
+          alt="Japanese Cuisine"
+          onerror="
+            this.style.display='none';
+            this.nextElementSibling.style.display='flex'
+          "
+        >
+
+        <div class="image-fallback">
+          Japanese Cuisine<br>
+          Image not loading
+        </div>
+
+        <div class="cuisine-info">
+
+          <h3>Japanese Cuisine</h3>
+
+          <p>
+            Sushi, ramen, tempura and Japanese favourites.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- KOREAN -->
+
+      <article
+        class="cuisine-card"
+        onclick="openCuisine('Korean')"
+      >
+
+        <img
+          src="./images/korean-cuisine.jpg"
+          alt="Korean Cuisine"
+          onerror="
+            this.style.display='none';
+            this.nextElementSibling.style.display='flex'
+          "
+        >
+
+        <div class="image-fallback">
+          Korean Cuisine<br>
+          Image not loading
+        </div>
+
+        <div class="cuisine-info">
+
+          <h3>Korean Cuisine</h3>
+
+          <p>
+            Enjoy popular Korean street food and meals.
+          </p>
+
+        </div>
+
+      </article>
+
+
     </div>
-    <div class="leader">
-      <div class="initial">GD</div>
-      <h2>G. DHANUSH</h2>
-      <p class="crav"><strong>CO-FOUNDER</strong></p>
+
+  </section>
+
+
+
+  <!-- ===================================================
+       CUISINE MENU
+  ==================================================== -->
+
+  <section id="menu" class="page">
+
+    <button onclick="showPage('home')">
+      ← All Cuisines
+    </button>
+
+    <h2
+      class="section-title"
+      id="menuTitle"
+      style="margin-top:22px"
+    ></h2>
+
+    <div class="toolbar">
+
+      <input
+        id="searchFood"
+        type="search"
+        placeholder="Search food..."
+        oninput="renderMenu()"
+      >
+
     </div>
-  </div>
-</section>
+
+    <div
+      id="foodList"
+      class="food-grid"
+    ></div>
+
+  </section>
+
+
+
+  <!-- ===================================================
+       PROFILE
+  ==================================================== -->
+
+  <section id="profile" class="page">
+
+    <h2 class="section-title">
+      Customer Profile
+    </h2>
+
+    <div class="panel">
+
+      <h3>
+        Your Details
+      </h3>
+
+
+      <label>
+        Full Name
+      </label>
+
+      <input
+        id="customerName"
+        placeholder="Enter your name"
+      >
+
+
+      <label>
+        Email Address
+      </label>
+
+      <input
+        id="customerEmail"
+        type="email"
+        placeholder="Enter your email"
+      >
+
+
+      <label>
+        Phone Number
+      </label>
+
+      <input
+        id="customerPhone"
+        type="tel"
+        placeholder="Enter phone number"
+      >
+
+
+      <label>
+        Delivery Address
+      </label>
+
+      <textarea
+        id="customerAddress"
+        rows="3"
+        placeholder="Enter delivery address"
+      ></textarea>
+
+
+      <button
+        class="primary"
+        onclick="saveProfile()"
+      >
+        Save Profile
+      </button>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ===================================================
+       CART
+  ==================================================== -->
+
+  <section id="cart" class="page">
+
+    <h2 class="section-title">
+      Your Cart
+    </h2>
+
+    <div class="panel">
+
+      <div id="cartItems"></div>
+
+      <div
+        class="total"
+        id="cartTotal"
+      >
+        Total: ₹0
+      </div>
+
+      <button
+        class="primary"
+        onclick="showPage('checkout')"
+      >
+        Proceed to Checkout
+      </button>
+
+      <button onclick="clearCart()">
+        Clear Cart
+      </button>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ===================================================
+       CHECKOUT
+  ==================================================== -->
+
+  <section id="checkout" class="page">
+
+    <h2 class="section-title">
+      Checkout
+    </h2>
+
+
+    <div class="panel">
+
+      <h3>
+        Delivery Information
+      </h3>
+
+      <p
+        id="checkoutAddress"
+        class="muted"
+      >
+        Please save your profile address first.
+      </p>
+
+      <button onclick="showPage('profile')">
+        Edit Profile
+      </button>
+
+    </div>
+
+
+    <div class="panel">
+
+      <h3>
+        Choose Payment Method
+      </h3>
+
+
+      <label class="payment-option">
+
+        <input
+          type="radio"
+          name="payment"
+          value="PhonePe"
+          checked
+        >
+
+        PhonePe
+
+      </label>
+
+
+      <label class="payment-option">
+
+        <input
+          type="radio"
+          name="payment"
+          value="Google Pay"
+        >
+
+        Google Pay
+
+      </label>
+
+
+      <label class="payment-option">
+
+        <input
+          type="radio"
+          name="payment"
+          value="Cravora Wallet"
+        >
+
+        Cravora Wallet
+
+      </label>
+
+
+      <label class="payment-option">
+
+        <input
+          type="radio"
+          name="payment"
+          value="Cash on Delivery"
+        >
+
+        Cash on Delivery
+
+      </label>
+
+
+      <div
+        class="total"
+        id="checkoutTotal"
+      >
+        Total: ₹0
+      </div>
+
+
+      <button
+        class="primary"
+        onclick="placeOrder()"
+      >
+        Place Demo Order
+      </button>
+
+
+      <p
+        class="muted"
+        style="margin-top:12px;font-size:13px"
+      >
+        Demo checkout only. No real payment will be processed.
+      </p>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ===================================================
+       ORDERS
+  ==================================================== -->
+
+  <section id="orders" class="page">
+
+    <h2 class="section-title">
+      My Orders
+    </h2>
+
+    <div id="orderList"></div>
+
+  </section>
+
+
+
+  <!-- ===================================================
+       TRACKING
+  ==================================================== -->
+
+  <section id="tracking" class="page">
+
+    <h2 class="section-title">
+      Delivery Tracking
+    </h2>
+
+
+    <div class="panel">
+
+      <h3>
+        Track Your Cravora Order
+      </h3>
+
+
+      <div
+        style="
+          background:#e5f4ec;
+          padding:35px;
+          text-align:center;
+          border-radius:12px;
+        "
+      >
+
+        <div style="font-size:45px">
+          📍 🛵 📦
+        </div>
+
+        <h3 style="margin-top:12px">
+          Delivery Tracking
+        </h3>
+
+        <p class="muted">
+          Your order status will appear here.
+        </p>
+
+      </div>
+
+
+      <p
+        id="trackingStatus"
+        style="margin-top:20px"
+      >
+        No active demo order.
+      </p>
+
+
+      <p
+        class="muted"
+        style="font-size:13px;margin-top:8px"
+      >
+        This is a visual demo. Live delivery location requires
+        a connected delivery app and GPS backend.
+      </p>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ===================================================
+       LEADERSHIP
+  ==================================================== -->
+
+  <section id="leadership" class="page">
+
+    <h2
+      class="section-title"
+      style="text-align:center"
+    >
+      Cravora Leadership
+    </h2>
+
+
+    <div class="leaders">
+
+
+      <div class="leader">
+
+        <div class="initial">
+          TJ
+        </div>
+
+        <h2>
+          T. JASWANTH REDDY
+        </h2>
+
+        <p class="crav">
+          <strong>FOUNDER</strong>
+        </p>
+
+      </div>
+
+
+      <div class="leader">
+
+        <div class="initial">
+          GD
+        </div>
+
+        <h2>
+          G. DHANUSH
+        </h2>
+
+        <p class="crav">
+          <strong>CO-FOUNDER</strong>
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
 
 <footer>
+
   <div class="logo">
-    <span class="crav">CRAV</span><span style="color:white">ORA</span>
+
+    <span class="crav">
+      CRAV
+    </span>
+
+    <span style="color:white">
+      ORA
+    </span>
+
   </div>
-  <p>Every Craving, Delivered.</p>
-  <p>© 2026 CRAVORA. All rights reserved.</p>
-  <button class="primary" onclick="showPage('leadership')">Founder & Co-founder</button>
+
+
+  <p>
+    Every Craving, Delivered.
+  </p>
+
+
+  <p>
+    © 2026 CRAVORA. All rights reserved.
+  </p>
+
+
+  <button
+    class="primary"
+    onclick="showPage('leadership')"
+  >
+    Founder & Co-founder
+  </button>
+
 </footer>
+
+
+
+<!-- TOAST -->
 
 <div id="toast"></div>
 
+
+
 <script>
+
+
+/* =====================================================
+   MENUS
+===================================================== */
+
 const menus = {
- Indian: [
-  ["Hyderabadi Chicken Biryani","Indian",220],
-  ["Hyderabadi Mutton Biryani","Indian",290],
-  ["Dum Chicken Biryani","Indian",230],
-  ["Special Chicken Biryani","Indian",260],
-  ["Boneless Chicken Biryani","Indian",250],
-  ["Chicken 65 Biryani","Indian",270],
-  ["Paneer Biryani","Indian",190],
-  ["Veg Dum Biryani","Indian",170],
-  ["Mushroom Biryani","Indian",190],
-  ["Egg Biryani","Indian",180],
-  ["Fish Biryani","Indian",280],
-  ["Prawn Biryani","Indian",300],
-  ["Kaju Biryani","Indian",220],
-  ["Pot Biryani","Indian",240],
-  ["Family Pack Biryani","Indian",499],
-  ["Masala Dosa","South Indian",80],
-  ["Idli Sambar","South Indian",60],
-  ["Paneer Butter Masala","Main Course",190],
-  ["Butter Naan","Main Course",45],
-  ["Veg Burger","Fast Food",100],
-  ["Margherita Pizza","Fast Food",180],
-  ["Gulab Jamun","Desserts",70],
-  ["Mango Lassi","Drinks",80]
- ],
- Thai: [
-  ["Pad Thai","Noodles",220],
-  ["Thai Green Curry","Curry",240],
-  ["Thai Red Curry","Curry",240],
-  ["Tom Yum Soup","Soup",160],
-  ["Thai Basil Fried Rice","Rice",190],
-  ["Pineapple Fried Rice","Rice",210],
-  ["Thai Spring Rolls","Starters",130],
-  ["Mango Sticky Rice","Desserts",150],
-  ["Coconut Soup","Soup",160],
-  ["Papaya Salad","Salads",140]
- ],
- Japanese: [
-  ["Vegetable Sushi","Sushi",220],
-  ["California Rolls","Sushi",260],
-  ["Chicken Ramen","Ramen",280],
-  ["Vegetable Ramen","Ramen",220],
-  ["Teriyaki Rice","Rice",240],
-  ["Vegetable Tempura","Starters",190],
-  ["Gyoza","Starters",180],
-  ["Udon Noodles","Noodles",220],
-  ["Miso Soup","Soup",120],
-  ["Mochi","Desserts",150]
- ],
- Korean: [
-  ["Korean Fried Chicken","Starters",280],
-  ["Vegetable Bibimbap","Rice",220],
-  ["Chicken Bibimbap","Rice",260],
-  ["Tteokbokki","Street Food",190],
-  ["Kimchi Fried Rice","Rice",200],
-  ["Korean Ramen","Noodles",180],
-  ["Korean Corn Dogs","Street Food",160],
-  ["Vegetable Pancake","Starters",170],
-  ["Japchae","Noodles",210],
-  ["Hotteok","Desserts",120]
- ]
+
+  Indian: [
+
+    ["Hyderabadi Chicken Biryani","Indian",220],
+    ["Hyderabadi Mutton Biryani","Indian",290],
+    ["Dum Chicken Biryani","Indian",230],
+    ["Special Chicken Biryani","Indian",260],
+    ["Boneless Chicken Biryani","Indian",250],
+    ["Chicken 65 Biryani","Indian",270],
+    ["Paneer Biryani","Indian",190],
+    ["Veg Dum Biryani","Indian",170],
+    ["Mushroom Biryani","Indian",190],
+    ["Egg Biryani","Indian",180],
+    ["Fish Biryani","Indian",280],
+    ["Prawn Biryani","Indian",300],
+    ["Kaju Biryani","Indian",220],
+    ["Pot Biryani","Indian",240],
+    ["Family Pack Biryani","Indian",499],
+    ["Masala Dosa","South Indian",80],
+    ["Idli Sambar","South Indian",60],
+    ["Paneer Butter Masala","Main Course",190],
+    ["Butter Naan","Main Course",45],
+    ["Veg Burger","Fast Food",100],
+    ["Margherita Pizza","Fast Food",180],
+    ["Gulab Jamun","Desserts",70],
+    ["Mango Lassi","Drinks",80]
+
+  ],
+
+
+  Thai: [
+
+    ["Pad Thai","Noodles",220],
+    ["Thai Green Curry","Curry",240],
+    ["Thai Red Curry","Curry",240],
+    ["Tom Yum Soup","Soup",160],
+    ["Thai Basil Fried Rice","Rice",190],
+    ["Pineapple Fried Rice","Rice",210],
+    ["Thai Spring Rolls","Starters",130],
+    ["Mango Sticky Rice","Desserts",150],
+    ["Coconut Soup","Soup",160],
+    ["Papaya Salad","Salads",140]
+
+  ],
+
+
+  Japanese: [
+
+    ["Vegetable Sushi","Sushi",220],
+    ["California Rolls","Sushi",260],
+    ["Chicken Ramen","Ramen",280],
+    ["Vegetable Ramen","Ramen",220],
+    ["Teriyaki Rice","Rice",240],
+    ["Vegetable Tempura","Starters",190],
+    ["Gyoza","Starters",180],
+    ["Udon Noodles","Noodles",220],
+    ["Miso Soup","Soup",120],
+    ["Mochi","Desserts",150]
+
+  ],
+
+
+  Korean: [
+
+    ["Korean Fried Chicken","Starters",280],
+    ["Vegetable Bibimbap","Rice",220],
+    ["Chicken Bibimbap","Rice",260],
+    ["Tteokbokki","Street Food",190],
+    ["Kimchi Fried Rice","Rice",200],
+    ["Korean Ramen","Noodles",180],
+    ["Korean Corn Dogs","Street Food",160],
+    ["Vegetable Pancake","Starters",170],
+    ["Japchae","Noodles",210],
+    ["Hotteok","Desserts",120]
+
+  ]
+
 };
 
-let cart = JSON.parse(localStorage.getItem("cravoraCart") || "[]");
-let orders = JSON.parse(localStorage.getItem("cravoraOrders") || "[]");
+
+
+/* =====================================================
+   APP DATA
+===================================================== */
+
+let cart =
+  JSON.parse(
+    localStorage.getItem("cravoraCart") || "[]"
+  );
+
+
+let orders =
+  JSON.parse(
+    localStorage.getItem("cravoraOrders") || "[]"
+  );
+
+
 let currentCuisine = "Indian";
 
+let currentPage = "home";
+
+
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
 function showPage(id) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  if (id === "cart") renderCart();
-  if (id === "orders") renderOrders();
-  if (id === "checkout") updateCheckout();
-  if (id === "profile") loadProfile();
-  window.scrollTo({top:0,behavior:"smooth"});
+
+  if (id === currentPage) {
+    return;
+  }
+
+
+  const current =
+    document.getElementById(currentPage);
+
+
+  const next =
+    document.getElementById(id);
+
+
+  if (!next) {
+    return;
+  }
+
+
+  /*
+     Prepare next page.
+     It starts on the right.
+  */
+
+  next.classList.remove(
+    "active",
+    "slide-left",
+    "slide-right"
+  );
+
+
+  next.classList.add("slide-right");
+
+
+  /*
+     Force browser to register
+     starting position.
+  */
+
+  next.offsetHeight;
+
+
+  /*
+     Current page moves left.
+  */
+
+  current.classList.remove("active");
+
+  current.classList.add("slide-left");
+
+
+  /*
+     Next page moves to center.
+  */
+
+  next.classList.remove("slide-right");
+
+  next.classList.add("active");
+
+
+  /*
+     Update active navigation.
+  */
+
+  updateNavigation(id);
+
+
+  /*
+     Update current page.
+  */
+
+  currentPage = id;
+
+
+  /*
+     Existing Cravora functionality.
+  */
+
+  if (id === "cart") {
+    renderCart();
+  }
+
+
+  if (id === "orders") {
+    renderOrders();
+  }
+
+
+  if (id === "checkout") {
+    updateCheckout();
+  }
+
+
+  if (id === "profile") {
+    loadProfile();
+  }
+
+
+  /*
+     Scroll to top.
+  */
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
 }
+
+
+
+/* =====================================================
+   NAVIGATION ACTIVE STATE
+===================================================== */
+
+function updateNavigation(id) {
+
+  document
+    .querySelectorAll(".nav-item")
+    .forEach(item => {
+
+      item.classList.remove("active");
+
+    });
+
+
+  const nav =
+    document.getElementById(
+      "nav-" + id
+    );
+
+
+  if (nav) {
+    nav.classList.add("active");
+  }
+
+}
+
+
+
+/* =====================================================
+   CUISINE
+===================================================== */
 
 function openCuisine(cuisine) {
+
   currentCuisine = cuisine;
-  document.getElementById("menuTitle").textContent = cuisine + " Cuisine Menu";
-  document.getElementById("searchFood").value = "";
+
+
+  document.getElementById(
+    "menuTitle"
+  ).textContent =
+    cuisine + " Cuisine Menu";
+
+
+  document.getElementById(
+    "searchFood"
+  ).value = "";
+
+
   renderMenu();
+
+
   showPage("menu");
+
 }
+
+
+
+/* =====================================================
+   RENDER MENU
+===================================================== */
 
 function renderMenu() {
-  const query = document.getElementById("searchFood").value.toLowerCase();
-  const foods = menus[currentCuisine].filter(food =>
-    food[0].toLowerCase().includes(query) ||
-    food[1].toLowerCase().includes(query)
-  );
-  document.getElementById("foodList").innerHTML = foods.map(food => `
-    <article class="food-card">
-      <h3>${food[0]}</h3>
-      <p>${currentCuisine} Cuisine · ${food[1]}</p>
-      <div class="price">₹${food[2]}</div>
-      <button class="primary" onclick="addToCart('${food[0].replace(/'/g,"\\'")}',${food[2]},'${currentCuisine}')">
-        Add to Cart
-      </button>
-    </article>
-  `).join("") || "<p>No matching food found.</p>";
+
+  const query =
+    document
+      .getElementById("searchFood")
+      .value
+      .toLowerCase();
+
+
+  const foods =
+    menus[currentCuisine].filter(
+      food =>
+        food[0]
+          .toLowerCase()
+          .includes(query)
+        ||
+        food[1]
+          .toLowerCase()
+          .includes(query)
+    );
+
+
+  document.getElementById(
+    "foodList"
+  ).innerHTML =
+
+    foods.map(food => `
+
+      <article class="food-card">
+
+        <h3>
+          ${food[0]}
+        </h3>
+
+        <p>
+          ${currentCuisine} Cuisine · ${food[1]}
+        </p>
+
+        <div class="price">
+          ₹${food[2]}
+        </div>
+
+        <button
+          class="primary"
+          onclick="addToCart(
+            '${food[0].replace(/'/g,"\\'")}',
+            ${food[2]},
+            '${currentCuisine}'
+          )"
+        >
+          Add to Cart
+        </button>
+
+      </article>
+
+    `).join("")
+
+    ||
+
+    "<p>No matching food found.</p>";
+
 }
 
-function addToCart(name,price,cuisine) {
-  const existing = cart.find(item => item.name === name);
-  if (existing) existing.qty++;
-  else cart.push({name,price,cuisine,qty:1});
+
+
+/* =====================================================
+   ADD TO CART
+===================================================== */
+
+function addToCart(
+  name,
+  price,
+  cuisine
+) {
+
+  const existing =
+    cart.find(
+      item => item.name === name
+    );
+
+
+  if (existing) {
+
+    existing.qty++;
+
+  } else {
+
+    cart.push({
+      name,
+      price,
+      cuisine,
+      qty: 1
+    });
+
+  }
+
+
   saveCart();
-  toast(name + " added to cart!");
+
+
+  toast(
+    name + " added to cart!"
+  );
+
 }
+
+
+
+/* =====================================================
+   SAVE CART
+===================================================== */
 
 function saveCart() {
-  localStorage.setItem("cravoraCart",JSON.stringify(cart));
-  document.getElementById("cartCount").textContent =
-    cart.reduce((sum,item) => sum + item.qty,0);
+
+  localStorage.setItem(
+    "cravoraCart",
+    JSON.stringify(cart)
+  );
+
+
+  document.getElementById(
+    "cartCount"
+  ).textContent =
+
+    cart.reduce(
+      (sum, item) =>
+        sum + item.qty,
+      0
+    );
+
 }
+
+
+
+/* =====================================================
+   RENDER CART
+===================================================== */
 
 function renderCart() {
-  const container = document.getElementById("cartItems");
+
+  const container =
+    document.getElementById(
+      "cartItems"
+    );
+
+
   if (!cart.length) {
-    container.innerHTML = "<p>Your cart is empty. Explore our cuisines!</p>";
+
+    container.innerHTML =
+      "<p>Your cart is empty. Explore our cuisines!</p>";
+
   } else {
-    container.innerHTML = cart.map((item,index) => `
-      <div class="row-item">
-        <div>
-          <strong>${item.name}</strong>
-          <p class="muted">₹${item.price} × ${item.qty}</p>
+
+    container.innerHTML =
+
+      cart.map(
+        (item, index) => `
+
+        <div class="row-item">
+
+          <div>
+
+            <strong>
+              ${item.name}
+            </strong>
+
+            <p class="muted">
+              ₹${item.price} × ${item.qty}
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <button
+              onclick="changeQty(${index},-1)"
+            >
+              −
+            </button>
+
+
+            <button
+              onclick="changeQty(${index},1)"
+            >
+              +
+            </button>
+
+
+            <button
+              onclick="removeItem(${index})"
+            >
+              ✕
+            </button>
+
+          </div>
+
         </div>
-        <div>
-          <button onclick="changeQty(${index},-1)">−</button>
-          <button onclick="changeQty(${index},1)">+</button>
-          <button onclick="removeItem(${index})">✕</button>
-        </div>
-      </div>
-    `).join("");
+
+      `
+      ).join("");
+
   }
-  document.getElementById("cartTotal").textContent = "Total: ₹" + getTotal();
+
+
+  document.getElementById(
+    "cartTotal"
+  ).textContent =
+    "Total: ₹" + getTotal();
+
 }
 
-function changeQty(index,amount) {
+
+
+/* =====================================================
+   CHANGE QUANTITY
+===================================================== */
+
+function changeQty(
+  index,
+  amount
+) {
+
   cart[index].qty += amount;
-  if (cart[index].qty <= 0) cart.splice(index,1);
+
+
+  if (cart[index].qty <= 0) {
+
+    cart.splice(index,1);
+
+  }
+
+
   saveCart();
+
   renderCart();
+
 }
+
+
+
+/* =====================================================
+   REMOVE ITEM
+===================================================== */
 
 function removeItem(index) {
+
   cart.splice(index,1);
+
   saveCart();
+
   renderCart();
+
 }
+
+
+
+/* =====================================================
+   CLEAR CART
+===================================================== */
 
 function clearCart() {
+
   cart = [];
+
   saveCart();
+
   renderCart();
+
 }
+
+
+
+/* =====================================================
+   TOTAL
+===================================================== */
 
 function getTotal() {
-  return cart.reduce((sum,item) => sum + item.price * item.qty,0);
+
+  return cart.reduce(
+    (sum,item) =>
+      sum + item.price * item.qty,
+    0
+  );
+
 }
+
+
+
+/* =====================================================
+   SAVE PROFILE
+===================================================== */
 
 function saveProfile() {
+
   const profile = {
-    name:document.getElementById("customerName").value,
-    email:document.getElementById("customerEmail").value,
-    phone:document.getElementById("customerPhone").value,
-    address:document.getElementById("customerAddress").value
+
+    name:
+      document.getElementById(
+        "customerName"
+      ).value,
+
+    email:
+      document.getElementById(
+        "customerEmail"
+      ).value,
+
+    phone:
+      document.getElementById(
+        "customerPhone"
+      ).value,
+
+    address:
+      document.getElementById(
+        "customerAddress"
+      ).value
+
   };
-  localStorage.setItem("cravoraProfile",JSON.stringify(profile));
-  toast("Profile saved on this device.");
+
+
+  localStorage.setItem(
+    "cravoraProfile",
+    JSON.stringify(profile)
+  );
+
+
+  toast(
+    "Profile saved on this device."
+  );
+
 }
+
+
+
+/* =====================================================
+   LOAD PROFILE
+===================================================== */
 
 function loadProfile() {
-  const p = JSON.parse(localStorage.getItem("cravoraProfile") || "{}");
-  document.getElementById("customerName").value = p.name || "";
-  document.getElementById("customerEmail").value = p.email || "";
-  document.getElementById("customerPhone").value = p.phone || "";
-  document.getElementById("customerAddress").value = p.address || "";
+
+  const p =
+    JSON.parse(
+      localStorage.getItem(
+        "cravoraProfile"
+      ) || "{}"
+    );
+
+
+  document.getElementById(
+    "customerName"
+  ).value =
+    p.name || "";
+
+
+  document.getElementById(
+    "customerEmail"
+  ).value =
+    p.email || "";
+
+
+  document.getElementById(
+    "customerPhone"
+  ).value =
+    p.phone || "";
+
+
+  document.getElementById(
+    "customerAddress"
+  ).value =
+    p.address || "";
+
 }
+
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
 
 function updateCheckout() {
-  const p = JSON.parse(localStorage.getItem("cravoraProfile") || "{}");
-  document.getElementById("checkoutAddress").textContent =
-    p.address || "Please add your delivery address in Profile.";
-  document.getElementById("checkoutTotal").textContent = "Total: ₹" + getTotal();
+
+  const p =
+    JSON.parse(
+      localStorage.getItem(
+        "cravoraProfile"
+      ) || "{}"
+    );
+
+
+  document.getElementById(
+    "checkoutAddress"
+  ).textContent =
+
+    p.address ||
+
+    "Please add your delivery address in Profile.";
+
+
+  document.getElementById(
+    "checkoutTotal"
+  ).textContent =
+    "Total: ₹" + getTotal();
+
 }
+
+
+
+/* =====================================================
+   PLACE ORDER
+===================================================== */
 
 function placeOrder() {
+
   if (!cart.length) {
-    toast("Your cart is empty.");
+
+    toast(
+      "Your cart is empty."
+    );
+
     showPage("home");
+
     return;
   }
-  const p = JSON.parse(localStorage.getItem("cravoraProfile") || "{}");
+
+
+  const p =
+    JSON.parse(
+      localStorage.getItem(
+        "cravoraProfile"
+      ) || "{}"
+    );
+
+
   if (!p.address) {
-    toast("Please save your delivery address first.");
+
+    toast(
+      "Please save your delivery address first."
+    );
+
     showPage("profile");
+
     return;
   }
-  const payment = document.querySelector('input[name="payment"]:checked').value;
+
+
+  const payment =
+    document.querySelector(
+      'input[name="payment"]:checked'
+    ).value;
+
+
   const order = {
-    id:"CRV" + Date.now().toString().slice(-7),
-    items:[...cart],
-    total:getTotal(),
+
+    id:
+      "CRV" +
+      Date.now()
+        .toString()
+        .slice(-7),
+
+    items:
+      [...cart],
+
+    total:
+      getTotal(),
+
     payment,
-    date:new Date().toLocaleString(),
-    status:"Demo order placed"
+
+    date:
+      new Date()
+        .toLocaleString(),
+
+    status:
+      "Demo order placed"
+
   };
+
+
   orders.unshift(order);
-  localStorage.setItem("cravoraOrders",JSON.stringify(orders));
+
+
+  localStorage.setItem(
+    "cravoraOrders",
+    JSON.stringify(orders)
+  );
+
+
   cart = [];
+
+
   saveCart();
-  document.getElementById("trackingStatus").textContent =
-    "Order " + order.id + " — Demo order placed.";
-  toast("Demo order created!");
+
+
+  document.getElementById(
+    "trackingStatus"
+  ).textContent =
+
+    "Order " +
+    order.id +
+    " — Demo order placed.";
+
+
+  toast(
+    "Demo order created!"
+  );
+
+
   showPage("orders");
+
 }
+
+
+
+/* =====================================================
+   RENDER ORDERS
+===================================================== */
 
 function renderOrders() {
-  const container = document.getElementById("orderList");
+
+  const container =
+    document.getElementById(
+      "orderList"
+    );
+
+
   if (!orders.length) {
-    container.innerHTML = "<div class='panel'>No orders yet.</div>";
+
+    container.innerHTML =
+      "<div class='panel'>No orders yet.</div>";
+
     return;
   }
-  container.innerHTML = orders.map(order => `
-    <div class="panel">
-      <h3>Order ${order.id}</h3>
-      <p class="muted">${order.date}</p>
-      <p style="margin:10px 0">${order.items.map(i => i.name + " × " + i.qty).join("<br>")}</p>
-      <p><strong>Total: ₹${order.total}</strong></p>
-      <p>Payment: ${order.payment}</p>
-      <p class="crav" style="margin-top:10px">${order.status}</p>
-    </div>
-  `).join("");
+
+
+  container.innerHTML =
+
+    orders.map(
+      order => `
+
+      <div class="panel">
+
+        <h3>
+          Order ${order.id}
+        </h3>
+
+        <p class="muted">
+          ${order.date}
+        </p>
+
+        <p style="margin:10px 0">
+          ${order.items
+            .map(
+              i =>
+                i.name +
+                " × " +
+                i.qty
+            )
+            .join("<br>")}
+        </p>
+
+        <p>
+          <strong>
+            Total: ₹${order.total}
+          </strong>
+        </p>
+
+        <p>
+          Payment: ${order.payment}
+        </p>
+
+        <p
+          class="crav"
+          style="margin-top:10px"
+        >
+          ${order.status}
+        </p>
+
+      </div>
+
+    `
+    ).join("");
+
 }
+
+
+
+/* =====================================================
+   GLOBAL SEARCH
+===================================================== */
+
+document
+  .getElementById("globalSearch")
+  .addEventListener(
+    "keydown",
+    function(event) {
+
+      if (
+        event.key === "Enter" &&
+        this.value.trim()
+      ) {
+
+        const query =
+          this.value
+            .trim()
+            .toLowerCase();
+
+
+        let foundCuisine = null;
+
+
+        for (
+          const cuisine in menus
+        ) {
+
+          const found =
+            menus[cuisine].some(
+              food =>
+                food[0]
+                  .toLowerCase()
+                  .includes(query)
+                ||
+                food[1]
+                  .toLowerCase()
+                  .includes(query)
+            );
+
+
+          if (found) {
+
+            foundCuisine =
+              cuisine;
+
+            break;
+
+          }
+
+        }
+
+
+        if (foundCuisine) {
+
+          currentCuisine =
+            foundCuisine;
+
+
+          document.getElementById(
+            "menuTitle"
+          ).textContent =
+            foundCuisine +
+            " Cuisine Menu";
+
+
+          document.getElementById(
+            "searchFood"
+          ).value =
+            query;
+
+
+          renderMenu();
+
+
+          showPage("menu");
+
+        } else {
+
+          toast(
+            "No matching food found."
+          );
+
+        }
+
+      }
+
+    }
+  );
+
+
+
+/* =====================================================
+   TOAST
+===================================================== */
 
 function toast(message) {
-  const el = document.getElementById("toast");
-  el.textContent = message;
-  el.style.display = "block";
-  setTimeout(() => el.style.display = "none",2500);
+
+  const el =
+    document.getElementById(
+      "toast"
+    );
+
+
+  el.textContent =
+    message;
+
+
+  el.style.display =
+    "block";
+
+
+  setTimeout(
+    () => {
+      el.style.display =
+        "none";
+    },
+    2500
+  );
+
 }
 
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
 saveCart();
+
 loadProfile();
+
+updateNavigation("home");
+
 </script>
+
 </body>
 </html>
