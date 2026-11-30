@@ -444,6 +444,31 @@ footer button {
 .feedback-note {background:#e8f5ef;border-left:4px solid var(--green);padding:14px;border-radius:8px;margin:14px 0}
 .auth-actions #profileHeaderButton {display:none}
 
+
+/* Cravora Instants quick-commerce page */
+.instants-hero{background:linear-gradient(120deg,#dff5e9,#f7fff9);border:1px solid #d7eee1;border-radius:18px;padding:30px;margin-bottom:24px}
+.instants-hero h1{font-size:clamp(28px,4vw,42px);color:var(--green);margin-bottom:8px}
+.instants-categories{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.instants-categories button{background:#e8f5ef;color:#176448;border:1px solid #d3e9dc}
+.instants-categories button.active{background:var(--green);color:white}
+.instants-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.instants-toolbar input{max-width:480px;margin:0}
+.instant-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px}
+.instant-card{background:#fff;border:1px solid #e8eee9;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0000000a}
+.instant-card img{width:100%;height:145px;object-fit:cover;display:block;background:#e9f2ec}
+.instant-card-body{padding:13px}
+.instant-card h3{font-size:16px;margin-bottom:6px}
+.instant-card .instant-meta{font-size:12px;color:var(--muted);min-height:30px}
+.instant-card .instant-price{font-weight:800;color:var(--green);margin:9px 0}
+.instant-card button{width:100%}
+.instant-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:20px;align-items:start}
+.instant-cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf0ee}
+.instant-qty{display:flex;align-items:center;gap:7px}
+.instant-qty button{padding:6px 10px}
+.instant-order{padding:12px 0;border-bottom:1px solid #edf0ee}
+.instant-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+@media(max-width:760px){.instant-layout{grid-template-columns:1fr}.instants-hero{padding:22px}}
+
 @media(max-width:700px) {
   .header-top,
   .header-tools {
@@ -571,6 +596,8 @@ footer button {
 
     <button data-page="tracking"
       onclick="showPage('tracking')">Tracking</button>
+    <button data-page="instants"
+      onclick="showPage('instants')">Cravora Instants</button>
   </nav>
 </header>
 
@@ -891,6 +918,48 @@ footer button {
   </div>
 </section>
 
+<!-- CRAVORA INSTANTS: SEPARATE QUICK-COMMERCE PAGE -->
+<section id="instants" class="page">
+  <div class="instants-hero">
+    <p style="font-weight:bold;letter-spacing:1px;color:#087f5b">CRAVORA QUICK COMMERCE</p>
+    <h1>Cravora Instants</h1>
+    <p>Groceries, snacks and everyday essentials delivered to your door.</p>
+    <p class="instant-note">Delivery times shown in this demo are estimates. Actual availability and delivery times will depend on your local Instants store.</p>
+  </div>
+  <div class="instants-toolbar">
+    <input id="instantSearch" type="search" placeholder="Search groceries, snacks and essentials..." oninput="renderInstants()">
+  </div>
+  <div class="instants-categories" id="instantCategories">
+    <button class="active" type="button" onclick="setInstantCategory('All',this)">All</button>
+    <button type="button" onclick="setInstantCategory('Fruits & Vegetables',this)">Fruits & Vegetables</button>
+    <button type="button" onclick="setInstantCategory('Dairy & Bakery',this)">Dairy & Bakery</button>
+    <button type="button" onclick="setInstantCategory('Snacks',this)">Snacks</button>
+    <button type="button" onclick="setInstantCategory('Beverages',this)">Beverages</button>
+    <button type="button" onclick="setInstantCategory('Essentials',this)">Essentials</button>
+    <button type="button" onclick="setInstantCategory('Personal Care',this)">Personal Care</button>
+  </div>
+  <div class="instant-layout">
+    <div>
+      <h2 class="section-title">Shop everyday essentials</h2>
+      <div id="instantProductGrid" class="instant-grid"></div>
+    </div>
+    <aside>
+      <div class="panel">
+        <h2 style="margin-bottom:14px">Instants Cart</h2>
+        <div id="instantCartItems"><p class="muted">Your Instants cart is empty.</p></div>
+        <div class="total" id="instantCartTotal">Total: ₹0</div>
+        <button class="primary" style="width:100%" type="button" onclick="placeInstantOrder()">Place Instants Order</button>
+        <button style="width:100%;margin-top:8px" type="button" onclick="clearInstantCart()">Clear Instants Cart</button>
+        <p class="instant-note">Instants has a separate cart and order list. It will not mix with your restaurant food cart.</p>
+      </div>
+      <div class="panel">
+        <h3>Your Instants Orders</h3>
+        <div id="instantOrderList"><p class="muted">No Instants orders yet.</p></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
 <!-- DELIVERY PARTNER RATING PAGE -->
 <section id="deliveryRating" class="page">
   <h2 class="section-title">Rate Your Delivery Partner</h2>
@@ -1044,6 +1113,116 @@ const DELIVERY_CHARGE = 35;
 const DEMO_TAX_RATE = 0.05;
 const DEMO_PARTNER = {name:"Arjun Kumar", phone:"9000000001"};
 
+
+/* Cravora Instants demo catalogue and separate cart/order storage */
+const instantProducts = [
+  {id:1,name:"Fresh Bananas",category:"Fruits & Vegetables",unit:"1 dozen",price:55,time:"15–25 min",image:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80"},
+  {id:2,name:"Fresh Apples",category:"Fruits & Vegetables",unit:"4 pieces",price:120,time:"15–25 min",image:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=700&q=80"},
+  {id:3,name:"Tomatoes",category:"Fruits & Vegetables",unit:"500 g",price:30,time:"15–25 min",image:"https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=700&q=80"},
+  {id:4,name:"Potatoes",category:"Fruits & Vegetables",unit:"1 kg",price:40,time:"15–25 min",image:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=700&q=80"},
+  {id:5,name:"Toned Milk",category:"Dairy & Bakery",unit:"1 litre",price:60,time:"10–20 min",image:"https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=700&q=80"},
+  {id:6,name:"Brown Bread",category:"Dairy & Bakery",unit:"1 pack",price:45,time:"10–20 min",image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80"},
+  {id:7,name:"Cheese Slices",category:"Dairy & Bakery",unit:"200 g",price:110,time:"10–20 min",image:"https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=700&q=80"},
+  {id:8,name:"Potato Chips",category:"Snacks",unit:"1 pack",price:20,time:"10–20 min",image:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=700&q=80"},
+  {id:9,name:"Chocolate Cookies",category:"Snacks",unit:"1 pack",price:35,time:"10–20 min",image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80"},
+  {id:10,name:"Mixed Nuts",category:"Snacks",unit:"200 g",price:150,time:"15–25 min",image:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=700&q=80"},
+  {id:11,name:"Orange Juice",category:"Beverages",unit:"1 litre",price:95,time:"10–20 min",image:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=80"},
+  {id:12,name:"Bottled Water",category:"Beverages",unit:"1 litre",price:20,time:"10–20 min",image:"https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=700&q=80"},
+  {id:13,name:"Rice",category:"Essentials",unit:"1 kg",price:70,time:"20–30 min",image:"https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80"},
+  {id:14,name:"Toor Dal",category:"Essentials",unit:"1 kg",price:160,time:"20–30 min",image:"https://images.unsplash.com/photo-1515543904379-3d757-field?auto=format&fit=crop&w=700&q=80"},
+  {id:15,name:"Cooking Oil",category:"Essentials",unit:"1 litre",price:145,time:"20–30 min",image:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80"},
+  {id:16,name:"Bath Soap",category:"Personal Care",unit:"1 bar",price:38,time:"20–30 min",image:"https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=700&q=80"}
+];
+let instantCart = JSON.parse(localStorage.getItem("cravoraInstantCart") || "[]");
+let instantOrders = JSON.parse(localStorage.getItem("cravoraInstantOrders") || "[]");
+let instantCategory = "All";
+
+function setInstantCategory(category,button){
+  instantCategory=category;
+  document.querySelectorAll("#instantCategories button").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  renderInstants();
+}
+function renderInstants(){
+  const grid=document.getElementById("instantProductGrid");
+  if(!grid) return;
+  const query=(document.getElementById("instantSearch")?.value || "").trim().toLowerCase();
+  const products=instantProducts.filter(p=>(instantCategory==="All" || p.category===instantCategory) && (p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query)));
+  grid.innerHTML=products.map(p=>`
+    <article class="instant-card">
+      <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=80'">
+      <div class="instant-card-body">
+        <h3>${p.name}</h3><p class="instant-meta">${p.unit} · ${p.time}</p>
+        <div class="instant-price">₹${p.price}</div>
+        <button class="primary" type="button" onclick="addInstantToCart(${p.id})">Add</button>
+      </div>
+    </article>`).join("") || "<p>No matching products found. Try another search.</p>";
+}
+function saveInstantCart(){
+  localStorage.setItem("cravoraInstantCart",JSON.stringify(instantCart));
+  renderInstantCart();
+}
+function addInstantToCart(id){
+  const product=instantProducts.find(p=>p.id===id);
+  if(!product) return;
+  const existing=instantCart.find(item=>item.id===id);
+  if(existing) existing.qty++;
+  else instantCart.push({...product,qty:1});
+  saveInstantCart(); toast(product.name+" added to Instants cart!");
+}
+function changeInstantQty(id,amount){
+  const item=instantCart.find(p=>p.id===id);
+  if(!item) return;
+  item.qty+=amount;
+  if(item.qty<=0) instantCart=instantCart.filter(p=>p.id!==id);
+  saveInstantCart();
+}
+function clearInstantCart(){
+  instantCart=[]; saveInstantCart(); toast("Instants cart cleared.");
+}
+function renderInstantCart(){
+  const container=document.getElementById("instantCartItems");
+  const total=document.getElementById("instantCartTotal");
+  if(!container || !total) return;
+  if(!instantCart.length) container.innerHTML='<p class="muted">Your Instants cart is empty.</p>';
+  else container.innerHTML=instantCart.map(item=>`
+    <div class="instant-cart-line">
+      <div><strong>${item.name}</strong><p class="muted">₹${item.price} × ${item.qty}</p></div>
+      <div class="instant-qty">
+        <button type="button" onclick="changeInstantQty(${item.id},-1)">−</button>
+        <strong>${item.qty}</strong>
+        <button type="button" onclick="changeInstantQty(${item.id},1)">+</button>
+      </div>
+    </div>`).join("");
+  total.textContent="Total: ₹"+instantCart.reduce((sum,item)=>sum+item.price*item.qty,0);
+}
+function placeInstantOrder(){
+  if(!instantCart.length){toast("Add products to your Instants cart first.");return;}
+  const profile=JSON.parse(localStorage.getItem("cravoraProfile") || "{}");
+  const address=(profile.address || "").trim() || (document.getElementById("locationSelect").value+", India");
+  const order={
+    id:"CI"+Date.now().toString().slice(-8),date:new Date().toLocaleString(),
+    items:instantCart.map(({id,name,price,qty,unit})=>({id,name,price,qty,unit})),
+    total:instantCart.reduce((sum,item)=>sum+item.price*item.qty,0),address,status:"Order placed — demo"
+  };
+  instantOrders.unshift(order);
+  localStorage.setItem("cravoraInstantOrders",JSON.stringify(instantOrders));
+  instantCart=[]; saveInstantCart(); renderInstantOrders();
+  toast("Your Cravora Instants demo order has been placed!");
+}
+function renderInstantOrders(){
+  const container=document.getElementById("instantOrderList");
+  if(!container) return;
+  if(!instantOrders.length){container.innerHTML='<p class="muted">No Instants orders yet.</p>';return;}
+  container.innerHTML=instantOrders.map(order=>`
+    <div class="instant-order">
+      <strong>Order ${order.id}</strong><p class="muted" style="font-size:12px">${order.date}</p>
+      <p style="margin:7px 0">${order.items.map(item=>item.name+" × "+item.qty).join("<br>")}</p>
+      <p><strong>Total: ₹${order.total}</strong></p><p class="crav" style="margin-top:5px">${order.status}</p>
+      <p class="instant-note">Delivery address: ${order.address}</p>
+    </div>`).join("");
+}
+
 function showPage(id) {
 
   const target = document.getElementById(id);
@@ -1064,6 +1243,7 @@ function showPage(id) {
   if (id === "checkout") updateCheckout();
   if (id === "profile") { loadProfile(); updateAuthView(); }
   if (id === "tracking") { refreshTrackingMap(); renderTrackingDetails(); }
+  if (id === "instants") { renderInstants(); renderInstantCart(); renderInstantOrders(); }
 
   window.scrollTo({top:0,behavior:"smooth"});
 }
