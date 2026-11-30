@@ -412,6 +412,20 @@ footer button {
 }
 
 
+
+/* Food detail additions */
+.food-card {cursor:pointer;overflow:hidden;padding:0;transition:transform .18s ease,box-shadow .18s ease}
+.food-card:hover {transform:translateY(-3px);box-shadow:0 7px 20px #00000016}
+.food-card .food-card-body {padding:16px}
+.food-photo {width:100%;height:165px;object-fit:cover;display:block;background:#e8f1eb}
+.food-detail-photo {width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin:10px 0 18px}
+.food-detail-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.food-detail-grid .panel {margin:0}
+.dev-rating {color:#b77900;font-weight:bold;font-size:18px}
+.hotel-info {line-height:1.7}
+.food-detail-actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:600px){.food-photo{height:145px}}
+
 /* Cravora order, tracking and feedback additions */
 .bill-line {display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf0ee}
 .bill-line.discount {color:var(--green)}
@@ -659,6 +673,42 @@ footer button {
   </div>
 
   <div id="foodList" class="food-grid"></div>
+</section>
+
+
+<!-- FOOD DETAILS PAGE -->
+<section id="foodDetail" class="page">
+  <button type="button" onclick="showPage('menu')">← Back to Menu</button>
+  <div class="panel" style="margin-top:18px">
+    <h2 class="section-title" id="foodDetailName">Food Details</h2>
+    <img id="foodDetailImage" class="food-detail-photo" alt="Selected food item">
+    <p id="foodDetailDescription" class="muted"></p>
+    <div class="food-detail-grid" style="margin-top:18px">
+      <div class="panel">
+        <h3>Ingredients</h3>
+        <ul id="foodIngredients" style="padding-left:20px;line-height:1.8"></ul>
+      </div>
+      <div class="panel">
+        <h3>Cravora Developer's Rating</h3>
+        <p class="dev-rating">★★★★★ <span id="developerFoodRating">4.8/5</span></p>
+        <p style="margin-top:8px">Very good — try it!</p>
+        <p class="muted" style="font-size:12px;margin-top:8px">Editorial demo rating from the Cravora team, not a verified customer rating.</p>
+      </div>
+      <div class="panel">
+        <h3>Restaurant / Hotel Information</h3>
+        <p id="foodHotelName"><strong>Cravora Demo Partner Kitchen</strong></p>
+        <p class="muted" style="font-size:12px;margin-top:4px">Sample partner location for testing. Replace with the verified restaurant address from the seller database before launch.</p>
+        <p id="foodHotelAddress" class="hotel-info"></p>
+        <p id="foodHotelDistance" class="muted" style="margin-top:8px">Distance will appear after you share your location.</p>
+        <button type="button" onclick="calculateHotelDistance()">Calculate distance from my location</button>
+        <button type="button" style="margin-top:8px" onclick="openHotelDirections()">Open hotel directions</button>
+      </div>
+    </div>
+    <div class="food-detail-actions">
+      <strong class="price" id="foodDetailPrice" style="font-size:20px;align-self:center"></strong>
+      <button class="primary" id="foodDetailAddButton" type="button">Add to Cart</button>
+    </div>
+  </div>
 </section>
 
 <!-- PROFILE PAGE -->
@@ -1039,6 +1089,7 @@ function saveLocation() {
   }
 
   toast("Delivery city set to " + city + ".");
+  if (document.getElementById("foodDetail").classList.contains("active") && selectedFoodDetail) openFoodDetails(selectedFoodDetail.name,selectedFoodDetail.cuisine,selectedFoodDetail.price);
 }
 
 function loadLocation() {
@@ -1143,29 +1194,135 @@ function openCuisine(cuisine) {
   showPage("menu");
 }
 
+const demoHotelLocations = {
+  "Visakhapatnam": {name:"Cravora Demo Partner Kitchen",address:"MVP Colony, Visakhapatnam, Andhra Pradesh, India",lat:17.739,lon:83.323},
+  "Vijayawada": {name:"Cravora Demo Partner Kitchen",address:"Benz Circle area, Vijayawada, Andhra Pradesh, India",lat:16.506,lon:80.648},
+  "Guntur": {name:"Cravora Demo Partner Kitchen",address:"Arundelpet, Guntur, Andhra Pradesh, India",lat:16.306,lon:80.436},
+  "Tirupati": {name:"Cravora Demo Partner Kitchen",address:"Tirupati, Andhra Pradesh, India",lat:13.628,lon:79.419},
+  "Rajahmundry": {name:"Cravora Demo Partner Kitchen",address:"Danavaipeta, Rajahmundry, Andhra Pradesh, India",lat:17.000,lon:81.804},
+  "Hyderabad": {name:"Cravora Demo Partner Kitchen",address:"Madhapur, Hyderabad, Telangana, India",lat:17.448,lon:78.391},
+  "Bengaluru": {name:"Cravora Demo Partner Kitchen",address:"Indiranagar, Bengaluru, Karnataka, India",lat:12.978,lon:77.640},
+  "Chennai": {name:"Cravora Demo Partner Kitchen",address:"T. Nagar, Chennai, Tamil Nadu, India",lat:13.041,lon:80.234},
+  "Mumbai": {name:"Cravora Demo Partner Kitchen",address:"Andheri West, Mumbai, Maharashtra, India",lat:19.136,lon:72.829},
+  "New Delhi": {name:"Cravora Demo Partner Kitchen",address:"Connaught Place, New Delhi, India",lat:28.631,lon:77.217},
+  "Kolkata": {name:"Cravora Demo Partner Kitchen",address:"Park Street, Kolkata, West Bengal, India",lat:22.553,lon:88.353},
+  "Pune": {name:"Cravora Demo Partner Kitchen (sample)",address:"Koregaon Park area, Pune, Maharashtra, India (sample location)",lat:18.536,lon:73.894},
+  "Kochi": {name:"Cravora Demo Partner Kitchen (sample)",address:"Kakkanad area, Kochi, Kerala, India (sample location)",lat:10.016,lon:76.342},
+  "Thiruvananthapuram": {name:"Cravora Demo Partner Kitchen (sample)",address:"Statue Junction area, Thiruvananthapuram, Kerala, India (sample location)",lat:8.505,lon:76.956},
+  "Bhubaneswar": {name:"Cravora Demo Partner Kitchen (sample)",address:"Jaydev Vihar area, Bhubaneswar, Odisha, India (sample location)",lat:20.296,lon:85.824},
+  "Chandigarh": {name:"Cravora Demo Partner Kitchen (sample)",address:"Sector 17 area, Chandigarh, India (sample location)",lat:30.741,lon:76.768},
+  "Lucknow": {name:"Cravora Demo Partner Kitchen (sample)",address:"Hazratganj area, Lucknow, Uttar Pradesh, India (sample location)",lat:26.850,lon:80.949},
+  "Bhopal": {name:"Cravora Demo Partner Kitchen (sample)",address:"New Market area, Bhopal, Madhya Pradesh, India (sample location)",lat:23.234,lon:77.401},
+  "Indore": {name:"Cravora Demo Partner Kitchen (sample)",address:"Vijay Nagar area, Indore, Madhya Pradesh, India (sample location)",lat:22.753,lon:75.893},
+  "Nagpur": {name:"Cravora Demo Partner Kitchen (sample)",address:"Dharampeth area, Nagpur, Maharashtra, India (sample location)",lat:21.145,lon:79.088},
+  "Coimbatore": {name:"Cravora Demo Partner Kitchen (sample)",address:"Gandhipuram area, Coimbatore, Tamil Nadu, India (sample location)",lat:11.017,lon:76.967},
+  "Mysuru": {name:"Cravora Demo Partner Kitchen (sample)",address:"Devaraja Market area, Mysuru, Karnataka, India (sample location)",lat:12.305,lon:76.655},
+  "Mangaluru": {name:"Cravora Demo Partner Kitchen (sample)",address:"Hampankatta area, Mangaluru, Karnataka, India (sample location)",lat:12.870,lon:74.842},
+  "Patna": {name:"Cravora Demo Partner Kitchen (sample)",address:"Fraser Road area, Patna, Bihar, India (sample location)",lat:25.610,lon:85.142},
+  "Ranchi": {name:"Cravora Demo Partner Kitchen (sample)",address:"Main Road area, Ranchi, Jharkhand, India (sample location)",lat:23.345,lon:85.309},
+  "Guwahati": {name:"Cravora Demo Partner Kitchen (sample)",address:"GS Road area, Guwahati, Assam, India (sample location)",lat:26.145,lon:91.736},
+  "Dehradun": {name:"Cravora Demo Partner Kitchen (sample)",address:"Rajpur Road area, Dehradun, Uttarakhand, India (sample location)",lat:30.325,lon:78.041},
+  "Srinagar": {name:"Cravora Demo Partner Kitchen (sample)",address:"Lal Chowk area, Srinagar, Jammu and Kashmir, India (sample location)",lat:34.069,lon:74.838}
+};
+
+let selectedFoodDetail = null;
+let userCoordinatesForDistance = null;
+
+function getFoodImage(name,cuisine) {
+  const n = name.toLowerCase();
+  if (n.includes("biryani")) return "https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=1000&q=85";
+  if (n.includes("dosa") || n.includes("idli")) return "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1000&q=85";
+  if (n.includes("pizza")) return "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85";
+  if (n.includes("sushi") || n.includes("roll")) return "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1000&q=85";
+  if (n.includes("ramen") || n.includes("noodle") || n.includes("pad thai") || n.includes("udon")) return "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=85";
+  if (n.includes("chicken") || n.includes("fried")) return "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1000&q=85";
+  if (n.includes("burger")) return "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85";
+  if (n.includes("curry") || n.includes("paneer")) return "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1000&q=85";
+  if (n.includes("dessert") || n.includes("jamun") || n.includes("mochi") || n.includes("hotteok") || n.includes("mango sticky")) return "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=85";
+  if (cuisine === "Japanese") return "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1000&q=85";
+  if (cuisine === "Korean") return "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1000&q=85";
+  if (cuisine === "Thai") return "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=1000&q=85";
+  return "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85";
+}
+
+function getFoodIngredients(name) {
+  const n = name.toLowerCase();
+  if (n.includes("biryani")) return ["Basmati rice","Onion and tomato","Ginger-garlic","Biryani spices","Fresh herbs","Main ingredient as named (chicken, mutton, vegetables, egg, fish or prawns)"];
+  if (n.includes("dosa")) return ["Rice and lentil batter","Potato masala (if served with masala)","Oil or ghee","Sambar and chutney on the side"];
+  if (n.includes("idli")) return ["Steamed rice and lentil batter","Sambar","Coconut chutney"];
+  if (n.includes("sushi") || n.includes("roll")) return ["Seasoned sushi rice","Nori seaweed","Vegetables or filling as named","Rice vinegar","Soy sauce served separately"];
+  if (n.includes("ramen") || n.includes("noodle") || n.includes("pad thai") || n.includes("udon") || n.includes("japchae")) return ["Noodles","Vegetables","Seasoned broth or stir-fry sauce","Garlic and ginger","Herbs and toppings"];
+  if (n.includes("pizza")) return ["Pizza dough","Tomato sauce","Mozzarella cheese","Basil and seasoning"];
+  if (n.includes("burger")) return ["Burger bun","Vegetable or named patty","Lettuce","Tomato","Sauce"];
+  if (n.includes("curry") || n.includes("paneer")) return ["Main ingredient as named","Onion and tomato","Ginger-garlic","Spices","Cream or coconut milk depending on recipe"];
+  if (n.includes("soup")) return ["Vegetable or protein stock","Fresh vegetables","Garlic and ginger","Seasonings and herbs"];
+  if (n.includes("chicken")) return ["Chicken","Seasoning spices","Ginger-garlic","Oil","Herbs and sauce"];
+  if (n.includes("dessert") || n.includes("jamun") || n.includes("mochi") || n.includes("hotteok") || n.includes("sticky rice")) return ["Rice, flour or milk base depending on recipe","Sugar","Butter or oil","Flavouring and toppings"];
+  return ["Fresh main ingredients","Vegetables or protein as named","Herbs and spices","Cooking oil and seasoning"];
+}
+
+function getDemoHotel() {
+  const city = document.getElementById("locationSelect").value;
+  return demoHotelLocations[city] || {name:"Cravora Demo Partner Kitchen",address:"Central area, " + city + ", India (sample location)",lat:null,lon:null};
+}
+
+function openFoodDetails(name,cuisine,price) {
+  selectedFoodDetail = {name,cuisine,price};
+  const hotel = getDemoHotel();
+  document.getElementById("foodDetailName").textContent = name;
+  const photo = document.getElementById("foodDetailImage");
+  photo.src = getFoodImage(name,cuisine);
+  photo.alt = name + " food photograph";
+  photo.onerror = function(){this.onerror=null;this.src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85";};
+  document.getElementById("foodDetailDescription").textContent = cuisine + " Cuisine · " + name + " · ₹" + price;
+  document.getElementById("foodIngredients").innerHTML = getFoodIngredients(name).map(item=>"<li>"+item+"</li>").join("");
+  document.getElementById("foodHotelName").textContent = hotel.name;
+  document.getElementById("foodHotelAddress").textContent = hotel.address;
+  document.getElementById("foodHotelDistance").textContent = hotel.lat ? "Tap Calculate distance to measure the approximate distance from your current location." : "Distance estimate is not available for this city in the demo yet.";
+  document.getElementById("foodDetailPrice").textContent = "₹" + price;
+  document.getElementById("foodDetailAddButton").onclick = () => addToCart(name,price,cuisine);
+  showPage("foodDetail");
+}
+
+function calculateHotelDistance() {
+  const hotel = getDemoHotel();
+  if (hotel.lat == null || hotel.lon == null) { toast("A restaurant location is not configured for this city yet."); return; }
+  if (!navigator.geolocation) { toast("Location is not supported by this browser."); return; }
+  document.getElementById("foodHotelDistance").textContent = "Requesting your location permission…";
+  navigator.geolocation.getCurrentPosition(position => {
+    userCoordinatesForDistance = {lat:position.coords.latitude,lon:position.coords.longitude};
+    const toRad = value => value * Math.PI / 180;
+    const dLat = toRad(hotel.lat-userCoordinatesForDistance.lat);
+    const dLon = toRad(hotel.lon-userCoordinatesForDistance.lon);
+    const a = Math.sin(dLat/2)**2 + Math.cos(toRad(userCoordinatesForDistance.lat))*Math.cos(toRad(hotel.lat))*Math.sin(dLon/2)**2;
+    const km = 6371 * 2 * Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+    document.getElementById("foodHotelDistance").textContent = "Approx. " + km.toFixed(1) + " km from your current location (straight-line estimate; road distance may differ).";
+  }, error => {
+    document.getElementById("foodHotelDistance").textContent = "Location permission was not granted. You can allow location access in your browser and try again.";
+  }, {enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+
+function openHotelDirections() {
+  const hotel = getDemoHotel();
+  const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(hotel.address);
+  window.open(url,"_blank","noopener,noreferrer");
+}
+
 function renderMenu() {
-
-  const query =
-    document.getElementById("searchFood").value.toLowerCase();
-
-  const foods = menus[currentCuisine].filter(food =>
-    food[0].toLowerCase().includes(query) ||
-    food[1].toLowerCase().includes(query)
-  );
-
-  document.getElementById("foodList").innerHTML =
-    foods.map(food => `
-      <article class="food-card">
+  const query = document.getElementById("searchFood").value.toLowerCase();
+  const foods = menus[currentCuisine].filter(food => food[0].toLowerCase().includes(query) || food[1].toLowerCase().includes(query));
+  document.getElementById("foodList").innerHTML = foods.map(food => `
+    <article class="food-card" onclick="openFoodDetails('${food[0].replace(/'/g,"\\'")}', '${currentCuisine}', ${food[2]})" tabindex="0" role="button" aria-label="View details for ${food[0]}">
+      <img class="food-photo" src="${getFoodImage(food[0],currentCuisine)}" alt="${food[0]}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85'">
+      <div class="food-card-body">
         <h3>${food[0]}</h3>
         <p>${currentCuisine} Cuisine · ${food[1]}</p>
         <div class="price">₹${food[2]}</div>
-
-        <button class="primary"
-          onclick="addToCart('${food[0].replace(/'/g,"\\'")}',${food[2]},'${currentCuisine}')">
-          Add to Cart
-        </button>
-      </article>
-    `).join("") || "<p>No matching food found.</p>";
+        <button class="primary" type="button" onclick="event.stopPropagation();addToCart('${food[0].replace(/'/g,"\\'")}',${food[2]},'${currentCuisine}')">Add to Cart</button>
+        <p class="muted" style="margin:10px 0 0">Tap to view ingredients, rating & restaurant details</p>
+      </div>
+    </article>
+  `).join("") || "<p>No matching food found.</p>";
 }
 
 function addToCart(name,price,cuisine) {
