@@ -468,6 +468,13 @@ footer button {
 .instant-order{padding:12px 0;border-bottom:1px solid #edf0ee}
 .instant-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
 @media(max-width:760px){.instant-layout{grid-template-columns:1fr}.instants-hero{padding:22px}}
+/* Five-second Instants preview, followed by a translucent Coming Soon screen */
+#instants{position:relative;isolation:isolate;min-height:70vh}
+.instants-coming-soon{position:absolute;inset:0;z-index:20;display:none;place-items:center;padding:32px;text-align:center;background:rgba(255,255,255,.80);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.instants-coming-soon.show{display:grid}
+.instants-coming-soon h2{margin:0;color:#087f5b;font-size:clamp(30px,5vw,54px);font-weight:900;line-height:1.2;text-shadow:0 2px 16px rgba(8,127,91,.10)}
+.instants-coming-soon p{margin-top:12px;color:#245b47;font-size:16px;font-weight:600}
+
 
 @media(max-width:700px) {
   .header-top,
@@ -958,6 +965,12 @@ footer button {
       </div>
     </aside>
   </div>
+  <div id="instantsComingSoon" class="instants-coming-soon" role="status" aria-live="polite" aria-hidden="true">
+    <div>
+      <h2>CRAVORA Instants are<br>COMING SOON !</h2>
+      <p>Thank you for your interest in Cravora Instants.</p>
+    </div>
+  </div>
 </section>
 
 <!-- DELIVERY PARTNER RATING PAGE -->
@@ -1136,6 +1149,7 @@ const instantProducts = [
 let instantCart = JSON.parse(localStorage.getItem("cravoraInstantCart") || "[]");
 let instantOrders = JSON.parse(localStorage.getItem("cravoraInstantOrders") || "[]");
 let instantCategory = "All";
+let instantsComingSoonTimer = null;
 
 function setInstantCategory(category,button){
   instantCategory=category;
@@ -1228,6 +1242,16 @@ function showPage(id) {
   const target = document.getElementById(id);
   if (!target) return;
 
+  if (instantsComingSoonTimer) {
+    clearTimeout(instantsComingSoonTimer);
+    instantsComingSoonTimer = null;
+  }
+  const comingSoonOverlay = document.getElementById("instantsComingSoon");
+  if (comingSoonOverlay) {
+    comingSoonOverlay.classList.remove("show");
+    comingSoonOverlay.setAttribute("aria-hidden", "true");
+  }
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
@@ -1243,7 +1267,18 @@ function showPage(id) {
   if (id === "checkout") updateCheckout();
   if (id === "profile") { loadProfile(); updateAuthView(); }
   if (id === "tracking") { refreshTrackingMap(); renderTrackingDetails(); }
-  if (id === "instants") { renderInstants(); renderInstantCart(); renderInstantOrders(); }
+  if (id === "instants") {
+    renderInstants(); renderInstantCart(); renderInstantOrders();
+    instantsComingSoonTimer = setTimeout(() => {
+      const activeInstantsPage = document.getElementById("instants");
+      const overlay = document.getElementById("instantsComingSoon");
+      if (activeInstantsPage?.classList.contains("active") && overlay) {
+        overlay.classList.add("show");
+        overlay.setAttribute("aria-hidden", "false");
+      }
+      instantsComingSoonTimer = null;
+    }, 5000);
+  }
 
   window.scrollTo({top:0,behavior:"smooth"});
 }
