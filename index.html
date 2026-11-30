@@ -411,7 +411,56 @@ footer button {
   z-index: 30;
 }
 
+/* AUTHENTICATION */
+
+.auth-panel {
+  max-width: 480px;
+  margin: 20px auto;
+}
+
+.auth-panel h3 {
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.auth-panel .primary {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.auth-link {
+  background: none;
+  color: #087fcb;
+  padding: 0;
+  font-weight: bold;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+  background: none;
+}
+
+.auth-message {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-logged {
+  color: var(--green);
+  font-weight: bold;
+  text-align: center;
+  margin-top: 10px;
+}
+
 @media(max-width:700px) {
+
   .header-top,
   .header-tools {
     justify-content: center;
@@ -455,6 +504,7 @@ footer button {
 <body>
 
 <header>
+
   <div class="header-top">
 
     <div class="logo">
@@ -502,6 +552,7 @@ footer button {
       </select>
 
       <div class="search-wrap">
+
         <input id="globalSearch"
           type="search"
           placeholder="Search dishes or cuisines..."
@@ -510,255 +561,674 @@ footer button {
         <button class="primary"
           type="button"
           onclick="runGlobalSearch()">Search</button>
+
       </div>
 
       <div class="auth-actions">
-        <button type="button" onclick="showPage('profile')">Log in</button>
-        <button type="button" onclick="showPage('profile')">Sign up</button>
+
+        <button type="button"
+          onclick="showAuth('login')">
+          Log in
+        </button>
+
+        <button type="button"
+          onclick="showAuth('signup')">
+          Sign up
+        </button>
+
       </div>
 
     </div>
   </div>
 
   <nav>
-    <button class="active" data-page="home"
-      onclick="showPage('home')">Home</button>
 
-    <button data-page="profile"
-      onclick="showPage('profile')">Profile</button>
+    <button class="active"
+      data-page="home"
+      onclick="showPage('home')">
+      Home
+    </button>
 
-    <button data-page="cart"
+    <button
+      data-page="profile"
+      onclick="showPage('profile')">
+      Profile
+    </button>
+
+    <button
+      data-page="cart"
       onclick="showPage('cart')">
       Cart (<span id="cartCount">0</span>)
     </button>
 
-    <button data-page="orders"
-      onclick="showPage('orders')">Orders</button>
+    <button
+      data-page="orders"
+      onclick="showPage('orders')">
+      Orders
+    </button>
 
-    <button data-page="tracking"
-      onclick="showPage('tracking')">Tracking</button>
+    <button
+      data-page="tracking"
+      onclick="showPage('tracking')">
+      Tracking
+    </button>
+
   </nav>
+
 </header>
 
 <!-- HOME PAGE -->
+
 <section id="home" class="page active">
 
   <div class="hero">
+
     <h1>
       <span class="crav">CRAV</span><span class="ora">ORA</span>
     </h1>
 
-    <p><strong>Every Craving, Delivered.</strong></p>
+    <p>
+      <strong>Every Craving, Delivered.</strong>
+    </p>
 
     <p style="margin-top:12px">
       Discover flavours from around the world.
     </p>
+
   </div>
 
-  <h2 class="section-title">Explore Our Cuisines</h2>
+  <h2 class="section-title">
+    Explore Our Cuisines
+  </h2>
 
   <div class="cuisine-grid">
 
-    <article class="cuisine-card" onclick="openCuisine('Indian')">
-      <img src="./images/indian-cuisine.jpg"
+    <article
+      class="cuisine-card"
+      onclick="openCuisine('Indian')">
+
+      <img
+        src="./images/indian-cuisine.jpg"
         alt="Indian Cuisine"
         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 
       <div class="image-fallback">
-        Indian Cuisine<br>Image not loading
+        Indian Cuisine<br>
+        Image not loading
       </div>
 
       <div class="cuisine-info">
+
         <h3>Indian Cuisine</h3>
-        <p>Biryanis, curries, South Indian food and more.</p>
+
+        <p>
+          Biryanis, curries, South Indian food and more.
+        </p>
+
       </div>
+
     </article>
 
-    <article class="cuisine-card" onclick="openCuisine('Thai')">
-      <img src="./images/thai-cuisine.jpg"
+    <article
+      class="cuisine-card"
+      onclick="openCuisine('Thai')">
+
+      <img
+        src="./images/thai-cuisine.jpg"
         alt="Thai Cuisine"
         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 
       <div class="image-fallback">
-        Thai Cuisine<br>Image not loading
+        Thai Cuisine<br>
+        Image not loading
       </div>
 
       <div class="cuisine-info">
+
         <h3>Thai Cuisine</h3>
-        <p>Discover delicious Thai flavours and classics.</p>
+
+        <p>
+          Discover delicious Thai flavours and classics.
+        </p>
+
       </div>
+
     </article>
 
-    <article class="cuisine-card" onclick="openCuisine('Japanese')">
-      <img src="./images/japanese-cuisine.jpg"
+    <article
+      class="cuisine-card"
+      onclick="openCuisine('Japanese')">
+
+      <img
+        src="./images/japanese-cuisine.jpg"
         alt="Japanese Cuisine"
         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 
       <div class="image-fallback">
-        Japanese Cuisine<br>Image not loading
+        Japanese Cuisine<br>
+        Image not loading
       </div>
 
       <div class="cuisine-info">
+
         <h3>Japanese Cuisine</h3>
-        <p>Sushi, ramen, tempura and Japanese favourites.</p>
+
+        <p>
+          Sushi, ramen, tempura and Japanese favourites.
+        </p>
+
       </div>
+
     </article>
 
-    <article class="cuisine-card" onclick="openCuisine('Korean')">
-      <img src="./images/korean-cuisine.jpg"
+    <article
+      class="cuisine-card"
+      onclick="openCuisine('Korean')">
+
+      <img
+        src="./images/korean-cuisine.jpg"
         alt="Korean Cuisine"
         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
 
       <div class="image-fallback">
-        Korean Cuisine<br>Image not loading
+        Korean Cuisine<br>
+        Image not loading
       </div>
 
       <div class="cuisine-info">
+
         <h3>Korean Cuisine</h3>
-        <p>Enjoy popular Korean street food and meals.</p>
+
+        <p>
+          Enjoy popular Korean street food and meals.
+        </p>
+
       </div>
+
     </article>
 
   </div>
+
 </section>
 
 <!-- MENU PAGE -->
+
 <section id="menu" class="page">
 
-  <button onclick="showPage('home')">All Cuisines</button>
+  <button onclick="showPage('home')">
+    All Cuisines
+  </button>
 
-  <h2 class="section-title"
+  <h2
+    class="section-title"
     id="menuTitle"
-    style="margin-top:22px"></h2>
+    style="margin-top:22px">
+  </h2>
 
   <div class="toolbar">
-    <input id="searchFood"
+
+    <input
+      id="searchFood"
       type="search"
       placeholder="Search food..."
-      oninput="renderMenu()">
+      oninput="renderMenu">
+
   </div>
 
-  <div id="foodList" class="food-grid"></div>
+  <div
+    id="foodList"
+    class="food-grid">
+  </div>
+
 </section>
 
-<!-- PROFILE PAGE -->
-<section id="profile" class="page">
+<!-- LOGIN / SIGNUP PAGE -->
 
-  <h2 class="section-title">Customer Profile</h2>
+<section id="auth" class="page">
 
-  <div class="panel">
-    <h3>Your Details</h3>
+  <!-- LOGIN -->
 
-    <label>Full Name</label>
-    <input id="customerName" placeholder="Enter your name">
+  <div
+    id="loginPanel"
+    class="panel auth-panel">
 
-    <label>Email Address</label>
-    <input id="customerEmail"
-      type="email"
-      placeholder="Enter your email">
+    <h3>
+      Login to Cravora
+    </h3>
 
-    <label>Phone Number</label>
-    <input id="customerPhone"
+    <label>
+      Account
+    </label>
+
+    <input
+      id="loginAccount"
+      type="text"
+      placeholder="Enter your account">
+
+    <label>
+      Password
+    </label>
+
+    <input
+      id="loginPassword"
+      type="password"
+      placeholder="Enter your password">
+
+    <button
+      class="primary"
+      type="button"
+      onclick="loginAccount()">
+      Login
+    </button>
+
+    <div class="auth-switch">
+
+      <button
+        class="auth-link"
+        type="button"
+        onclick="showAuth('forgot')">
+        Forgot password?
+      </button>
+
+    </div>
+
+    <div class="auth-switch">
+
+      Don't have an account?
+
+      <button
+        class="auth-link"
+        type="button"
+        onclick="showAuth('signup')">
+        Sign up
+      </button>
+
+    </div>
+
+    <p
+      id="loginMessage"
+      class="auth-message">
+    </p>
+
+  </div>
+
+  <!-- SIGNUP -->
+
+  <div
+    id="signupPanel"
+    class="panel auth-panel"
+    style="display:none">
+
+    <h3>
+      Create your Cravora Account
+    </h3>
+
+    <label>
+      Account
+    </label>
+
+    <input
+      id="signupAccount"
+      type="text"
+      placeholder="Create an account">
+
+    <label>
+      Password
+    </label>
+
+    <input
+      id="signupPassword"
+      type="password"
+      placeholder="Create a password">
+
+    <label>
+      Confirm Password
+    </label>
+
+    <input
+      id="signupConfirmPassword"
+      type="password"
+      placeholder="Confirm your password">
+
+    <label>
+      Phone Number
+    </label>
+
+    <input
+      id="signupPhone"
       type="tel"
       placeholder="Enter phone number">
 
-    <label>Delivery Address</label>
-    <textarea id="customerAddress"
-      rows="3"
-      placeholder="Enter delivery address"></textarea>
+    <button
+      class="primary"
+      type="button"
+      onclick="signupAccount()">
+      Create Account
+    </button>
 
-    <button class="primary" onclick="saveProfile()">
+    <div class="auth-switch">
+
+      Already have an account?
+
+      <button
+        class="auth-link"
+        type="button"
+        onclick="showAuth('login')">
+        Login
+      </button>
+
+    </div>
+
+    <p
+      id="signupMessage"
+      class="auth-message">
+    </p>
+
+  </div>
+
+  <!-- FORGOT PASSWORD -->
+
+  <div
+    id="forgotPanel"
+    class="panel auth-panel"
+    style="display:none">
+
+    <h3>
+      Forgot Password
+    </h3>
+
+    <label>
+      Phone Number
+    </label>
+
+    <input
+      id="forgotPhone"
+      type="tel"
+      placeholder="Enter your registered phone number">
+
+    <button
+      class="primary"
+      type="button"
+      onclick="sendOtp()">
+      Send OTP
+    </button>
+
+    <label style="margin-top:15px">
+      OTP
+    </label>
+
+    <input
+      id="forgotOtp"
+      type="text"
+      inputmode="numeric"
+      placeholder="Enter OTP">
+
+    <label>
+      New Password
+    </label>
+
+    <input
+      id="newPassword"
+      type="password"
+      placeholder="Enter new password">
+
+    <label>
+      Confirm New Password
+    </label>
+
+    <input
+      id="confirmNewPassword"
+      type="password"
+      placeholder="Confirm new password">
+
+    <button
+      class="primary"
+      type="button"
+      onclick="resetPassword()">
+      Verify OTP & Change Password
+    </button>
+
+    <div class="auth-switch">
+
+      <button
+        class="auth-link"
+        type="button"
+        onclick="showAuth('login')">
+        Back to Login
+      </button>
+
+    </div>
+
+    <p
+      id="forgotMessage"
+      class="auth-message">
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PROFILE PAGE -->
+
+<section id="profile" class="page">
+
+  <h2 class="section-title">
+    Customer Profile
+  </h2>
+
+  <div class="panel">
+
+    <h3>
+      Your Details
+    </h3>
+
+    <label>
+      Full Name
+    </label>
+
+    <input
+      id="customerName"
+      placeholder="Enter your name">
+
+    <label>
+      Email Address
+    </label>
+
+    <input
+      id="customerEmail"
+      type="email"
+      placeholder="Enter your email">
+
+    <label>
+      Phone Number
+    </label>
+
+    <input
+      id="customerPhone"
+      type="tel"
+      placeholder="Enter phone number">
+
+    <label>
+      Delivery Address
+    </label>
+
+    <textarea
+      id="customerAddress"
+      rows="3"
+      placeholder="Enter delivery address">
+    </textarea>
+
+    <button
+      class="primary"
+      onclick="saveProfile()">
       Save Profile
     </button>
+
   </div>
+
 </section>
 
 <!-- CART PAGE -->
+
 <section id="cart" class="page">
 
-  <h2 class="section-title">Your Cart</h2>
+  <h2 class="section-title">
+    Your Cart
+  </h2>
 
   <div class="panel">
+
     <div id="cartItems"></div>
 
-    <div class="total" id="cartTotal">Total: ₹0</div>
+    <div
+      class="total"
+      id="cartTotal">
+      Total: ₹0
+    </div>
 
-    <button class="primary"
+    <button
+      class="primary"
       onclick="showPage('checkout')">
       Proceed to Checkout
     </button>
 
-    <button onclick="clearCart()">Clear Cart</button>
+    <button onclick="clearCart()">
+      Clear Cart
+    </button>
+
   </div>
+
 </section>
 
 <!-- CHECKOUT PAGE -->
+
 <section id="checkout" class="page">
 
-  <h2 class="section-title">Checkout</h2>
+  <h2 class="section-title">
+    Checkout
+  </h2>
 
   <div class="panel">
-    <h3>Delivery Information</h3>
 
-    <p id="checkoutAddress" class="muted">
+    <h3>
+      Delivery Information
+    </h3>
+
+    <p
+      id="checkoutAddress"
+      class="muted">
       Please save your profile address first.
     </p>
 
-    <button onclick="showPage('profile')">Edit Profile</button>
+    <button
+      onclick="showPage('profile')">
+      Edit Profile
+    </button>
+
   </div>
 
   <div class="panel">
-    <h3>Choose Payment Method</h3>
+
+    <h3>
+      Choose Payment Method
+    </h3>
 
     <label class="payment-option">
-      <input type="radio" name="payment" value="PhonePe" checked>
+
+      <input
+        type="radio"
+        name="payment"
+        value="PhonePe"
+        checked>
+
       PhonePe
+
     </label>
 
     <label class="payment-option">
-      <input type="radio" name="payment" value="Google Pay">
+
+      <input
+        type="radio"
+        name="payment"
+        value="Google Pay">
+
       Google Pay
+
     </label>
 
     <label class="payment-option">
-      <input type="radio" name="payment" value="Cravora Wallet">
+
+      <input
+        type="radio"
+        name="payment"
+        value="Cravora Wallet">
+
       Cravora Wallet
+
     </label>
 
     <label class="payment-option">
-      <input type="radio" name="payment" value="Cash on Delivery">
+
+      <input
+        type="radio"
+        name="payment"
+        value="Cash on Delivery">
+
       Cash on Delivery
+
     </label>
 
-    <div class="total" id="checkoutTotal">Total: ₹0</div>
+    <div
+      class="total"
+      id="checkoutTotal">
+      Total: ₹0
+    </div>
 
-    <button class="primary" onclick="placeOrder()">
+    <button
+      class="primary"
+      onclick="placeOrder()">
       Place Demo Order
     </button>
 
-    <p class="muted" style="margin-top:12px;font-size:13px">
+    <p
+      class="muted"
+      style="margin-top:12px;font-size:13px">
       Demo checkout only. No real payment will be processed.
     </p>
+
   </div>
+
 </section>
 
 <!-- ORDERS PAGE -->
+
 <section id="orders" class="page">
 
-  <h2 class="section-title">My Orders</h2>
+  <h2 class="section-title">
+    My Orders
+  </h2>
 
   <div id="orderList"></div>
+
 </section>
 
 <!-- TRACKING PAGE -->
+
 <section id="tracking" class="page">
 
-  <h2 class="section-title">Delivery Tracking</h2>
+  <h2 class="section-title">
+    Delivery Tracking
+  </h2>
 
   <div class="panel">
-    <h3>Track Your Cravora Order</h3>
 
-    <p id="trackingStatus" style="margin:12px 0">
+    <h3>
+      Track Your Cravora Order
+    </h3>
+
+    <p
+      id="trackingStatus"
+      style="margin:12px 0">
       No active demo order.
     </p>
 
@@ -771,15 +1241,20 @@ footer button {
     </iframe>
 
     <div class="map-actions">
-      <button class="primary"
+
+      <button
+        class="primary"
         type="button"
         onclick="refreshTrackingMap()">
         Update Map
       </button>
 
-      <button type="button" onclick="openGoogleMaps()">
+      <button
+        type="button"
+        onclick="openGoogleMaps()">
         Open in Google Maps
       </button>
+
     </div>
 
     <p class="map-note">
@@ -787,44 +1262,83 @@ footer button {
       delivery address. Real-time delivery-partner movement requires
       a connected delivery-partner app and GPS/backend integration.
     </p>
+
   </div>
+
 </section>
 
 <!-- LEADERSHIP PAGE -->
+
 <section id="leadership" class="page">
 
-  <h2 class="section-title" style="text-align:center">
+  <h2
+    class="section-title"
+    style="text-align:center">
     Cravora Leadership
   </h2>
 
   <div class="leaders">
 
     <div class="leader">
-      <div class="initial">TJ</div>
-      <h2>T. JASWANTH REDDY</h2>
-      <p class="crav"><strong>FOUNDER</strong></p>
+
+      <div class="initial">
+        TJ
+      </div>
+
+      <h2>
+        T. JASWANTH REDDY
+      </h2>
+
+      <p class="crav">
+        <strong>FOUNDER</strong>
+      </p>
+
     </div>
 
     <div class="leader">
-      <div class="initial">GD</div>
-      <h2>G. DHANUSH</h2>
-      <p class="crav"><strong>CO-FOUNDER</strong></p>
+
+      <div class="initial">
+        GD
+      </div>
+
+      <h2>
+        G. DHANUSH
+      </h2>
+
+      <p class="crav">
+        <strong>CO-FOUNDER</strong>
+      </p>
+
     </div>
 
   </div>
+
 </section>
 
 <footer>
 
   <div class="logo">
-    <span class="crav">CRAV</span>
-    <span style="color:white">ORA</span>
+
+    <span class="crav">
+      CRAV
+    </span>
+
+    <span style="color:white">
+      ORA
+    </span>
+
   </div>
 
-  <p>Every Craving, Delivered.</p>
-  <p>© 2026 CRAVORA. All rights reserved.</p>
+  <p>
+    Every Craving, Delivered.
+  </p>
 
-  <button class="primary"
+  <p>
+    © 2026 CRAVORA. All rights reserved.
+  </p>
+
+  <button
+    class="primary"
     onclick="showPage('leadership')">
     Founder & Co-founder
   </button>
@@ -834,9 +1348,11 @@ footer button {
 <div id="toast"></div>
 
 <script>
+
 const menus = {
 
   Indian: [
+
     ["Hyderabadi Chicken Biryani","Indian",220],
     ["Hyderabadi Mutton Biryani","Indian",290],
     ["Dum Chicken Biryani","Indian",230],
@@ -860,9 +1376,11 @@ const menus = {
     ["Margherita Pizza","Fast Food",180],
     ["Gulab Jamun","Desserts",70],
     ["Mango Lassi","Drinks",80]
+
   ],
 
   Thai: [
+
     ["Pad Thai","Noodles",220],
     ["Thai Green Curry","Curry",240],
     ["Thai Red Curry","Curry",240],
@@ -873,9 +1391,11 @@ const menus = {
     ["Mango Sticky Rice","Desserts",150],
     ["Coconut Soup","Soup",160],
     ["Papaya Salad","Salads",140]
+
   ],
 
   Japanese: [
+
     ["Vegetable Sushi","Sushi",220],
     ["California Rolls","Sushi",260],
     ["Chicken Ramen","Ramen",280],
@@ -886,9 +1406,11 @@ const menus = {
     ["Udon Noodles","Noodles",220],
     ["Miso Soup","Soup",120],
     ["Mochi","Desserts",150]
+
   ],
 
   Korean: [
+
     ["Korean Fried Chicken","Starters",280],
     ["Vegetable Bibimbap","Rice",220],
     ["Chicken Bibimbap","Rice",260],
@@ -899,213 +1421,864 @@ const menus = {
     ["Vegetable Pancake","Starters",170],
     ["Japchae","Noodles",210],
     ["Hotteok","Desserts",120]
+
   ]
 
 };
 
-let cart = JSON.parse(localStorage.getItem("cravoraCart") || "[]");
-let orders = JSON.parse(localStorage.getItem("cravoraOrders") || "[]");
+let cart =
+  JSON.parse(localStorage.getItem("cravoraCart") || "[]");
+
+let orders =
+  JSON.parse(localStorage.getItem("cravoraOrders") || "[]");
+
 let currentCuisine = "Indian";
+
+
+/* ============================= */
+/* CRAVORA ACCOUNT SYSTEM */
+/* ============================= */
+
+function getCravoraAccount() {
+
+  return JSON.parse(
+    localStorage.getItem("cravoraAccount") || "null"
+  );
+
+}
+
+
+function showAuth(mode) {
+
+  showPage("auth");
+
+  document.getElementById("loginPanel").style.display =
+    mode === "login" ? "block" : "none";
+
+  document.getElementById("signupPanel").style.display =
+    mode === "signup" ? "block" : "none";
+
+  document.getElementById("forgotPanel").style.display =
+    mode === "forgot" ? "block" : "none";
+
+  document.getElementById("loginMessage").textContent = "";
+  document.getElementById("signupMessage").textContent = "";
+  document.getElementById("forgotMessage").textContent = "";
+
+}
+
+
+function signupAccount() {
+
+  const account =
+    document.getElementById("signupAccount").value.trim();
+
+  const password =
+    document.getElementById("signupPassword").value;
+
+  const confirmPassword =
+    document.getElementById("signupConfirmPassword").value;
+
+  const phone =
+    document.getElementById("signupPhone").value.trim();
+
+  const message =
+    document.getElementById("signupMessage");
+
+
+  if (!account ||
+      !password ||
+      !confirmPassword ||
+      !phone) {
+
+    message.textContent =
+      "Please fill all the details.";
+
+    return;
+  }
+
+
+  if (password !== confirmPassword) {
+
+    message.textContent =
+      "Passwords do not match.";
+
+    return;
+  }
+
+
+  if (getCravoraAccount()) {
+
+    message.textContent =
+      "An account already exists on this device. Please login.";
+
+    return;
+  }
+
+
+  localStorage.setItem(
+    "cravoraAccount",
+    JSON.stringify({
+
+      account: account,
+      password: password,
+      phone: phone
+
+    })
+  );
+
+
+  localStorage.setItem(
+    "cravoraLoggedIn",
+    "true"
+  );
+
+
+  message.textContent =
+    "Account created successfully!";
+
+  toast(
+    "Cravora account created."
+  );
+
+
+  setTimeout(
+    () => showPage("home"),
+    700
+  );
+
+}
+
+
+function loginAccount() {
+
+  const account =
+    document.getElementById("loginAccount").value.trim();
+
+  const password =
+    document.getElementById("loginPassword").value;
+
+  const saved =
+    getCravoraAccount();
+
+  const message =
+    document.getElementById("loginMessage");
+
+
+  if (!saved) {
+
+    message.textContent =
+      "No Cravora account found. Please sign up first.";
+
+    return;
+  }
+
+
+  if (
+    account === saved.account &&
+    password === saved.password
+  ) {
+
+    localStorage.setItem(
+      "cravoraLoggedIn",
+      "true"
+    );
+
+    message.textContent =
+      "Login successful!";
+
+    toast(
+      "Welcome back to Cravora!"
+    );
+
+    setTimeout(
+      () => showPage("home"),
+      500
+    );
+
+  } else {
+
+    message.textContent =
+      "Incorrect account or password.";
+
+  }
+
+}
+
+
+function sendOtp() {
+
+  const phone =
+    document.getElementById("forgotPhone").value.trim();
+
+  const saved =
+    getCravoraAccount();
+
+  const message =
+    document.getElementById("forgotMessage");
+
+
+  if (!saved) {
+
+    message.textContent =
+      "No Cravora account found.";
+
+    return;
+  }
+
+
+  if (phone !== saved.phone) {
+
+    message.textContent =
+      "Phone number does not match your account.";
+
+    return;
+  }
+
+
+  const otp =
+    String(
+      Math.floor(
+        100000 +
+        Math.random() * 900000
+      )
+    );
+
+
+  sessionStorage.setItem(
+    "cravoraResetOtp",
+    otp
+  );
+
+  sessionStorage.setItem(
+    "cravoraResetPhone",
+    phone
+  );
+
+
+  message.textContent =
+    "Demo OTP: " +
+    otp +
+    " (real SMS OTP requires a backend/SMS service).";
+
+}
+
+
+function resetPassword() {
+
+  const phone =
+    document.getElementById("forgotPhone").value.trim();
+
+  const otp =
+    document.getElementById("forgotOtp").value.trim();
+
+  const newPassword =
+    document.getElementById("newPassword").value;
+
+  const confirmPassword =
+    document.getElementById("confirmNewPassword").value;
+
+  const saved =
+    getCravoraAccount();
+
+  const savedOtp =
+    sessionStorage.getItem("cravoraResetOtp");
+
+  const savedPhone =
+    sessionStorage.getItem("cravoraResetPhone");
+
+  const message =
+    document.getElementById("forgotMessage");
+
+
+  if (
+    !saved ||
+    phone !== saved.phone ||
+    phone !== savedPhone
+  ) {
+
+    message.textContent =
+      "Please use your registered phone number.";
+
+    return;
+  }
+
+
+  if (
+    !savedOtp ||
+    otp !== savedOtp
+  ) {
+
+    message.textContent =
+      "Invalid OTP.";
+
+    return;
+  }
+
+
+  if (
+    !newPassword ||
+    newPassword !== confirmPassword
+  ) {
+
+    message.textContent =
+      "New passwords do not match.";
+
+    return;
+  }
+
+
+  saved.password =
+    newPassword;
+
+
+  localStorage.setItem(
+    "cravoraAccount",
+    JSON.stringify(saved)
+  );
+
+
+  sessionStorage.removeItem(
+    "cravoraResetOtp"
+  );
+
+  sessionStorage.removeItem(
+    "cravoraResetPhone"
+  );
+
+
+  message.textContent =
+    "Password changed successfully!";
+
+  toast(
+    "Password updated."
+  );
+
+
+  setTimeout(
+    () => showAuth("login"),
+    700
+  );
+
+}
+
+
+/* ============================= */
+/* PAGE SYSTEM */
+/* ============================= */
 
 function showPage(id) {
 
-  const target = document.getElementById(id);
+  const target =
+    document.getElementById(id);
+
   if (!target) return;
 
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
+
+  document
+    .querySelectorAll(".page")
+    .forEach(page => {
+
+      page.classList.remove("active");
+
+    });
+
 
   target.classList.add("active");
 
-  document.querySelectorAll("nav button[data-page]").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === id);
+
+  document
+    .querySelectorAll(
+      "nav button[data-page]"
+    )
+    .forEach(button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.page === id
+      );
+
+    });
+
+
+  if (id === "cart")
+    renderCart();
+
+  if (id === "orders")
+    renderOrders();
+
+  if (id === "checkout")
+    updateCheckout();
+
+  if (id === "profile")
+    loadProfile();
+
+  if (id === "tracking")
+    refreshTrackingMap();
+
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
   });
 
-  if (id === "cart") renderCart();
-  if (id === "orders") renderOrders();
-  if (id === "checkout") updateCheckout();
-  if (id === "profile") loadProfile();
-  if (id === "tracking") refreshTrackingMap();
-
-  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+
+/* ============================= */
+/* LOCATIONS */
+/* ============================= */
+
 const allIndianCities = [
-  "Visakhapatnam","Vijayawada","Guntur","Tirupati",
-  "Rajahmundry","Hyderabad","Bengaluru","Chennai",
-  "Mumbai","New Delhi","Kolkata","Pune","Ahmedabad",
-  "Jaipur","Kochi","Thiruvananthapuram","Bhubaneswar",
-  "Chandigarh","Lucknow","Bhopal","Indore","Nagpur",
-  "Coimbatore","Mysuru","Mangaluru","Patna","Ranchi",
-  "Guwahati","Dehradun","Srinagar"
+
+  "Visakhapatnam",
+  "Vijayawada",
+  "Guntur",
+  "Tirupati",
+  "Rajahmundry",
+  "Hyderabad",
+  "Bengaluru",
+  "Chennai",
+  "Mumbai",
+  "New Delhi",
+  "Kolkata",
+  "Pune",
+  "Ahmedabad",
+  "Jaipur",
+  "Kochi",
+  "Thiruvananthapuram",
+  "Bhubaneswar",
+  "Chandigarh",
+  "Lucknow",
+  "Bhopal",
+  "Indore",
+  "Nagpur",
+  "Coimbatore",
+  "Mysuru",
+  "Mangaluru",
+  "Patna",
+  "Ranchi",
+  "Guwahati",
+  "Dehradun",
+  "Srinagar"
+
 ];
+
 
 function saveLocation() {
 
-  const city = document.getElementById("locationSelect").value;
+  const city =
+    document.getElementById(
+      "locationSelect"
+    ).value;
 
-  localStorage.setItem("cravoraCity",city);
 
-  if (document.getElementById("tracking").classList.contains("active")) {
+  localStorage.setItem(
+    "cravoraCity",
+    city
+  );
+
+
+  if (
+    document
+      .getElementById("tracking")
+      .classList.contains("active")
+  ) {
+
     refreshTrackingMap();
+
   }
 
-  toast("Delivery city set to " + city + ".");
+
+  toast(
+    "Delivery city set to " +
+    city +
+    "."
+  );
+
 }
+
 
 function loadLocation() {
 
   const savedCity =
-    localStorage.getItem("cravoraCity") || "Visakhapatnam";
+    localStorage.getItem(
+      "cravoraCity"
+    ) ||
+    "Visakhapatnam";
 
-  const selector = document.getElementById("locationSelect");
 
-  if (allIndianCities.includes(savedCity)) {
-    selector.value = savedCity;
+  const selector =
+    document.getElementById(
+      "locationSelect"
+    );
+
+
+  if (
+    allIndianCities.includes(
+      savedCity
+    )
+  ) {
+
+    selector.value =
+      savedCity;
+
   }
+
 }
+
+
+/* ============================= */
+/* SEARCH */
+/* ============================= */
 
 function runGlobalSearch() {
 
-  const field = document.getElementById("globalSearch");
-  const query = field.value.trim().toLowerCase();
+  const field =
+    document.getElementById(
+      "globalSearch"
+    );
+
+  const query =
+    field.value
+      .trim()
+      .toLowerCase();
+
 
   if (!query) {
-    toast("Enter a dish or cuisine to search.");
+
+    toast(
+      "Enter a dish or cuisine to search."
+    );
+
     field.focus();
+
     return;
   }
 
-  const cuisineNames = Object.keys(menus);
 
-  const matchingCuisine = cuisineNames.find(name =>
-    name.toLowerCase().includes(query)
-  );
+  const cuisineNames =
+    Object.keys(menus);
+
+
+  const matchingCuisine =
+    cuisineNames.find(
+      name =>
+        name
+          .toLowerCase()
+          .includes(query)
+    );
+
 
   if (matchingCuisine) {
-    openCuisine(matchingCuisine);
+
+    openCuisine(
+      matchingCuisine
+    );
+
     return;
   }
 
-  for (const cuisine of cuisineNames) {
 
-    const match = menus[cuisine].some(food =>
-      food[0].toLowerCase().includes(query) ||
-      food[1].toLowerCase().includes(query)
-    );
+  for (
+    const cuisine of cuisineNames
+  ) {
+
+    const match =
+      menus[cuisine].some(
+        food =>
+          food[0]
+            .toLowerCase()
+            .includes(query) ||
+
+          food[1]
+            .toLowerCase()
+            .includes(query)
+      );
+
 
     if (match) {
 
-      currentCuisine = cuisine;
+      currentCuisine =
+        cuisine;
 
-      document.getElementById("menuTitle").textContent =
-        "Search results in " + cuisine + " Cuisine";
 
-      document.getElementById("searchFood").value = query;
+      document.getElementById(
+        "menuTitle"
+      ).textContent =
+        "Search results in " +
+        cuisine +
+        " Cuisine";
+
+
+      document.getElementById(
+        "searchFood"
+      ).value =
+        query;
+
 
       renderMenu();
+
       showPage("menu");
+
       return;
     }
+
   }
 
-  toast("No matching dish or cuisine found.");
+
+  toast(
+    "No matching dish or cuisine found."
+  );
+
 }
+
+
+/* ============================= */
+/* GOOGLE MAPS */
+/* ============================= */
 
 function getMapDestination() {
 
   const profile =
-    JSON.parse(localStorage.getItem("cravoraProfile") || "{}");
+    JSON.parse(
+      localStorage.getItem(
+        "cravoraProfile"
+      ) || "{}"
+    );
 
-  return (profile.address && profile.address.trim()) ||
-    (document.getElementById("locationSelect").value + ", India");
+
+  return (
+    profile.address &&
+    profile.address.trim()
+  ) ||
+
+    (
+      document.getElementById(
+        "locationSelect"
+      ).value +
+      ", India"
+    );
+
 }
+
 
 function refreshTrackingMap() {
 
-  const destination = getMapDestination();
-  const map = document.getElementById("trackingMap");
+  const destination =
+    getMapDestination();
+
+
+  const map =
+    document.getElementById(
+      "trackingMap"
+    );
+
 
   if (!map) return;
 
-  map.src = "https://www.google.com/maps?q=" +
-    encodeURIComponent(destination) + "&output=embed";
+
+  map.src =
+    "https://www.google.com/maps?q=" +
+    encodeURIComponent(
+      destination
+    ) +
+    "&output=embed";
+
 }
+
 
 function openGoogleMaps() {
 
-  const destination = getMapDestination();
+  const destination =
+    getMapDestination();
 
-  const url = "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(destination);
 
-  window.open(url,"_blank","noopener,noreferrer");
+  const url =
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(
+      destination
+    );
+
+
+  window.open(
+    url,
+    "_blank",
+    "noopener,noreferrer"
+  );
+
 }
+
+
+/* ============================= */
+/* CUISINES */
+/* ============================= */
 
 function openCuisine(cuisine) {
 
-  currentCuisine = cuisine;
+  currentCuisine =
+    cuisine;
 
-  document.getElementById("menuTitle").textContent =
-    cuisine + " Cuisine Menu";
 
-  document.getElementById("searchFood").value = "";
+  document.getElementById(
+    "menuTitle"
+  ).textContent =
+    cuisine +
+    " Cuisine Menu";
+
+
+  document.getElementById(
+    "searchFood"
+  ).value =
+    "";
+
 
   renderMenu();
+
   showPage("menu");
+
 }
+
 
 function renderMenu() {
 
   const query =
-    document.getElementById("searchFood").value.toLowerCase();
+    document.getElementById(
+      "searchFood"
+    ).value
+      .toLowerCase();
 
-  const foods = menus[currentCuisine].filter(food =>
-    food[0].toLowerCase().includes(query) ||
-    food[1].toLowerCase().includes(query)
-  );
 
-  document.getElementById("foodList").innerHTML =
-    foods.map(food => `
+  const foods =
+    menus[currentCuisine]
+      .filter(
+        food =>
+          food[0]
+            .toLowerCase()
+            .includes(query) ||
+
+          food[1]
+            .toLowerCase()
+            .includes(query)
+      );
+
+
+  document.getElementById(
+    "foodList"
+  ).innerHTML =
+
+    foods
+      .map(
+        food => `
+
       <article class="food-card">
-        <h3>${food[0]}</h3>
-        <p>${currentCuisine} Cuisine · ${food[1]}</p>
-        <div class="price">₹${food[2]}</div>
 
-        <button class="primary"
+        <h3>
+          ${food[0]}
+        </h3>
+
+        <p>
+          ${currentCuisine}
+          Cuisine ·
+          ${food[1]}
+        </p>
+
+        <div class="price">
+          ₹${food[2]}
+        </div>
+
+        <button
+          class="primary"
           onclick="addToCart('${food[0].replace(/'/g,"\\'")}',${food[2]},'${currentCuisine}')">
+
           Add to Cart
+
         </button>
+
       </article>
-    `).join("") || "<p>No matching food found.</p>";
+
+    `
+      )
+      .join("")
+
+    ||
+
+    "<p>No matching food found.</p>";
+
 }
 
-function addToCart(name,price,cuisine) {
 
-  const existing = cart.find(item => item.name === name);
+/* ============================= */
+/* CART */
+/* ============================= */
+
+function addToCart(
+  name,
+  price,
+  cuisine
+) {
+
+  const existing =
+    cart.find(
+      item =>
+        item.name === name
+    );
+
 
   if (existing) {
+
     existing.qty++;
+
   } else {
-    cart.push({name,price,cuisine,qty:1});
+
+    cart.push({
+      name,
+      price,
+      cuisine,
+      qty:1
+    });
+
   }
 
+
   saveCart();
-  toast(name + " added to cart!");
+
+  toast(
+    name +
+    " added to cart!"
+  );
+
 }
+
 
 function saveCart() {
 
-  localStorage.setItem("cravoraCart",JSON.stringify(cart));
+  localStorage.setItem(
+    "cravoraCart",
+    JSON.stringify(cart)
+  );
 
-  document.getElementById("cartCount").textContent =
-    cart.reduce((sum,item) => sum + item.qty,0);
+
+  document.getElementById(
+    "cartCount"
+  ).textContent =
+
+    cart.reduce(
+      (sum,item) =>
+        sum + item.qty,
+      0
+    );
+
 }
+
 
 function renderCart() {
 
-  const container = document.getElementById("cartItems");
+  const container =
+    document.getElementById(
+      "cartItems"
+    );
+
 
   if (!cart.length) {
 
@@ -1114,205 +2287,484 @@ function renderCart() {
 
   } else {
 
-    container.innerHTML = cart.map((item,index) => `
+    container.innerHTML =
+      cart.map(
+        (item,index) => `
+
       <div class="row-item">
 
         <div>
-          <strong>${item.name}</strong>
-          <p class="muted">₹${item.price} × ${item.qty}</p>
+
+          <strong>
+            ${item.name}
+          </strong>
+
+          <p class="muted">
+            ₹${item.price}
+            ×
+            ${item.qty}
+          </p>
+
         </div>
 
         <div>
-          <button onclick="changeQty(${index},-1)">−</button>
-          <button onclick="changeQty(${index},1)">+</button>
-          <button onclick="removeItem(${index})">Remove</button>
+
+          <button
+            onclick="changeQty(${index},-1)">
+            −
+          </button>
+
+          <button
+            onclick="changeQty(${index},1)">
+            +
+          </button>
+
+          <button
+            onclick="removeItem(${index})">
+            Remove
+          </button>
+
         </div>
 
       </div>
-    `).join("");
+
+    `
+      ).join("");
+
   }
 
-  document.getElementById("cartTotal").textContent =
-    "Total: ₹" + getTotal();
+
+  document.getElementById(
+    "cartTotal"
+  ).textContent =
+    "Total: ₹" +
+    getTotal();
+
 }
 
-function changeQty(index,amount) {
 
-  cart[index].qty += amount;
+function changeQty(
+  index,
+  amount
+) {
 
-  if (cart[index].qty <= 0) {
-    cart.splice(index,1);
+  cart[index].qty +=
+    amount;
+
+
+  if (
+    cart[index].qty <= 0
+  ) {
+
+    cart.splice(
+      index,
+      1
+    );
+
   }
+
 
   saveCart();
+
   renderCart();
+
 }
+
 
 function removeItem(index) {
 
-  cart.splice(index,1);
+  cart.splice(
+    index,
+    1
+  );
 
   saveCart();
+
   renderCart();
+
 }
+
 
 function clearCart() {
 
   cart = [];
 
   saveCart();
+
   renderCart();
+
 }
+
 
 function getTotal() {
 
   return cart.reduce(
-    (sum,item) => sum + item.price * item.qty,
+    (sum,item) =>
+      sum +
+      item.price *
+      item.qty,
     0
   );
+
 }
+
+
+/* ============================= */
+/* PROFILE */
+/* ============================= */
 
 function saveProfile() {
 
   const profile = {
 
-    name:document.getElementById("customerName").value,
-    email:document.getElementById("customerEmail").value,
-    phone:document.getElementById("customerPhone").value,
-    address:document.getElementById("customerAddress").value
+    name:
+      document.getElementById(
+        "customerName"
+      ).value,
+
+    email:
+      document.getElementById(
+        "customerEmail"
+      ).value,
+
+    phone:
+      document.getElementById(
+        "customerPhone"
+      ).value,
+
+    address:
+      document.getElementById(
+        "customerAddress"
+      ).value
 
   };
 
-  localStorage.setItem("cravoraProfile",JSON.stringify(profile));
 
-  toast("Profile saved on this device.");
+  localStorage.setItem(
+    "cravoraProfile",
+    JSON.stringify(profile)
+  );
+
+
+  toast(
+    "Profile saved on this device."
+  );
+
 }
+
 
 function loadProfile() {
 
   const p =
-    JSON.parse(localStorage.getItem("cravoraProfile") || "{}");
+    JSON.parse(
+      localStorage.getItem(
+        "cravoraProfile"
+      ) || "{}"
+    );
 
-  document.getElementById("customerName").value = p.name || "";
-  document.getElementById("customerEmail").value = p.email || "";
-  document.getElementById("customerPhone").value = p.phone || "";
-  document.getElementById("customerAddress").value = p.address || "";
+
+  document.getElementById(
+    "customerName"
+  ).value =
+    p.name || "";
+
+
+  document.getElementById(
+    "customerEmail"
+  ).value =
+    p.email || "";
+
+
+  document.getElementById(
+    "customerPhone"
+  ).value =
+    p.phone || "";
+
+
+  document.getElementById(
+    "customerAddress"
+  ).value =
+    p.address || "";
+
 }
+
+
+/* ============================= */
+/* CHECKOUT */
+/* ============================= */
 
 function updateCheckout() {
 
   const p =
-    JSON.parse(localStorage.getItem("cravoraProfile") || "{}");
+    JSON.parse(
+      localStorage.getItem(
+        "cravoraProfile"
+      ) || "{}"
+    );
 
-  document.getElementById("checkoutAddress").textContent =
-    p.address || "Please add your delivery address in Profile.";
 
-  document.getElementById("checkoutTotal").textContent =
-    "Total: ₹" + getTotal();
+  document.getElementById(
+    "checkoutAddress"
+  ).textContent =
+
+    p.address ||
+    "Please add your delivery address in Profile.";
+
+
+  document.getElementById(
+    "checkoutTotal"
+  ).textContent =
+    "Total: ₹" +
+    getTotal();
+
 }
+
 
 function placeOrder() {
 
   if (!cart.length) {
-    toast("Your cart is empty.");
-    showPage("home");
+
+    toast(
+      "Your cart is empty."
+    );
+
+    showPage(
+      "home"
+    );
+
     return;
   }
+
 
   const p =
-    JSON.parse(localStorage.getItem("cravoraProfile") || "{}");
+    JSON.parse(
+      localStorage.getItem(
+        "cravoraProfile"
+      ) || "{}"
+    );
+
 
   if (!p.address) {
-    toast("Please save your delivery address first.");
-    showPage("profile");
+
+    toast(
+      "Please save your delivery address first."
+    );
+
+    showPage(
+      "profile"
+    );
+
     return;
   }
 
+
   const payment =
-    document.querySelector('input[name="payment"]:checked').value;
+    document.querySelector(
+      'input[name="payment"]:checked'
+    ).value;
+
 
   const order = {
 
-    id:"CRV" + Date.now().toString().slice(-7),
-    items:[...cart],
-    total:getTotal(),
+    id:
+      "CRV" +
+      Date.now()
+        .toString()
+        .slice(-7),
+
+    items:
+      [...cart],
+
+    total:
+      getTotal(),
+
     payment,
-    date:new Date().toLocaleString(),
-    status:"Demo order placed"
+
+    date:
+      new Date()
+        .toLocaleString(),
+
+    status:
+      "Demo order placed"
 
   };
 
-  orders.unshift(order);
 
-  localStorage.setItem("cravoraOrders",JSON.stringify(orders));
+  orders.unshift(
+    order
+  );
+
+
+  localStorage.setItem(
+    "cravoraOrders",
+    JSON.stringify(
+      orders
+    )
+  );
+
 
   cart = [];
+
   saveCart();
 
-  document.getElementById("trackingStatus").textContent =
-    "Order " + order.id + " — Demo order placed.";
 
-  toast("Demo order created!");
+  document.getElementById(
+    "trackingStatus"
+  ).textContent =
 
-  showPage("orders");
+    "Order " +
+    order.id +
+    " — Demo order placed.";
+
+
+  toast(
+    "Demo order created!"
+  );
+
+
+  showPage(
+    "orders"
+  );
+
 }
+
+
+/* ============================= */
+/* ORDERS */
+/* ============================= */
 
 function renderOrders() {
 
-  const container = document.getElementById("orderList");
+  const container =
+    document.getElementById(
+      "orderList"
+    );
+
 
   if (!orders.length) {
+
     container.innerHTML =
       "<div class='panel'>No orders yet.</div>";
+
     return;
   }
 
-  container.innerHTML = orders.map(order => `
+
+  container.innerHTML =
+    orders.map(
+      order => `
+
     <div class="panel">
 
-      <h3>Order ${order.id}</h3>
+      <h3>
+        Order ${order.id}
+      </h3>
 
-      <p class="muted">${order.date}</p>
-
-      <p style="margin:10px 0">
-        ${order.items.map(i => i.name + " × " + i.qty).join("<br>")}
+      <p class="muted">
+        ${order.date}
       </p>
 
-      <p><strong>Total: ₹${order.total}</strong></p>
-      <p>Payment: ${order.payment}</p>
+      <p style="margin:10px 0">
 
-      <p class="crav" style="margin-top:10px">
+        ${order.items
+          .map(
+            i =>
+              i.name +
+              " × " +
+              i.qty
+          )
+          .join("<br>")}
+
+      </p>
+
+      <p>
+        <strong>
+          Total: ₹${order.total}
+        </strong>
+      </p>
+
+      <p>
+        Payment:
+        ${order.payment}
+      </p>
+
+      <p
+        class="crav"
+        style="margin-top:10px">
+
         ${order.status}
+
       </p>
 
     </div>
-  `).join("");
+
+  `
+    ).join("");
+
 }
+
+
+/* ============================= */
+/* TOAST */
+/* ============================= */
 
 function toast(message) {
 
-  const el = document.getElementById("toast");
+  const el =
+    document.getElementById(
+      "toast"
+    );
 
-  el.textContent = message;
-  el.style.display = "block";
 
-  setTimeout(() => {
-    el.style.display = "none";
-  },2500);
+  el.textContent =
+    message;
+
+  el.style.display =
+    "block";
+
+
+  setTimeout(
+    () => {
+
+      el.style.display =
+        "none";
+
+    },
+    2500
+  );
+
 }
 
+
+/* ============================= */
+/* INITIALIZATION */
+/* ============================= */
+
 saveCart();
+
 loadProfile();
+
 loadLocation();
 
-document.getElementById("globalSearch").addEventListener(
-  "keydown",
-  event => {
-    if (event.key === "Enter") {
-      runGlobalSearch();
+
+document
+  .getElementById(
+    "globalSearch"
+  )
+  .addEventListener(
+    "keydown",
+    event => {
+
+      if (
+        event.key === "Enter"
+      ) {
+
+        runGlobalSearch();
+
+      }
+
     }
-  }
-);
+  );
 
 </script>
 
