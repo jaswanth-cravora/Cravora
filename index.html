@@ -37,6 +37,11 @@ header {
   top: 0;
   z-index: 10;
   box-shadow: 0 2px 12px #00000012;
+  transition: transform 0.3s ease;
+}
+
+header.header-hidden {
+  transform: translateY(-100%);
 }
 
 .header-top {
@@ -1364,6 +1369,31 @@ footer button {
 <div id="toast"></div>
 
 <script>
+/* CRAVORA header scroll behavior:
+   - Header is visible at the very top.
+   - Scrolling down hides it.
+   - Scrolling back up keeps it hidden.
+   - It becomes visible again only after reaching the top. */
+(function () {
+  const cravoraHeader = document.querySelector("header");
+
+  if (!cravoraHeader) return;
+
+  function updateCravoraHeader() {
+    const atTop = window.scrollY <= 2;
+
+    if (atTop) {
+      cravoraHeader.classList.remove("header-hidden");
+    } else {
+      cravoraHeader.classList.add("header-hidden");
+    }
+  }
+
+  window.addEventListener("scroll", updateCravoraHeader, { passive: true });
+  window.addEventListener("load", updateCravoraHeader);
+  updateCravoraHeader();
+})();
+
 const menus = {
 
   Indian: [
