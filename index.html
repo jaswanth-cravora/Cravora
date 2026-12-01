@@ -35,8 +35,18 @@ header {
   gap: 13px;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
   box-shadow: 0 2px 12px #00000012;
+  transform: translateY(0);
+  transition: transform 0.28s ease;
+  will-change: transform;
+}
+
+/* Keep the complete header hidden whenever the page is scrolled.
+   It becomes visible again only when the page returns to the very top. */
+header.header-hidden {
+  transform: translateY(-110%);
+  pointer-events: none;
 }
 
 .header-top {
@@ -2240,6 +2250,27 @@ loadLocation();
 updateAuthView();
 orders.forEach(order => { if (order.status === "Delivered" && !order.foodRating) scheduleFoodRatingReminder(order); });
 checkFoodRatingReminder();
+
+// CRAVORA header behavior: hide while scrolling in either direction;
+// show it only when the page reaches the very top.
+(function setupTopOnlyHeader() {
+  const siteHeader = document.querySelector("header");
+  if (!siteHeader) return;
+
+  let ticking = false;
+  const updateHeaderVisibility = () => {
+    const scrollPosition = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+    siteHeader.classList.toggle("header-hidden", scrollPosition > 0);
+    ticking = false;
+  };
+
+  updateHeaderVisibility();
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateHeaderVisibility);
+  }, { passive: true });
+})();
 
 document.getElementById("globalSearch").addEventListener(
   "keydown",
