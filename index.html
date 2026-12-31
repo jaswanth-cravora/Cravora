@@ -901,6 +901,47 @@ footer button {
 @media(min-width:600px){.cm-viewer-content{height:90vh;border-radius:14px}}
 @media(max-width:600px){.moments-section{padding:15px 4% 10px;margin-bottom:22px}}
 
+
+/* CRAVORA FOOD PASS */
+.foodpass-nav-balance{display:inline-flex;align-items:center;gap:7px;background:#e8f5ef!important;color:#087f5b!important;border:1px solid #cfe9da}
+.foodpass-nav-balance strong{font-variant-numeric:tabular-nums}
+.foodpass-page{max-width:1120px;margin:auto}
+.foodpass-hero{background:linear-gradient(125deg,#063f30,#087f5b 62%,#21a477);color:#fff;border-radius:22px;padding:clamp(25px,5vw,48px);margin-bottom:22px;position:relative;overflow:hidden}
+.foodpass-hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff30;border-radius:50%;right:-70px;top:-110px;box-shadow:0 0 0 30px #ffffff0d,0 0 0 60px #ffffff09}
+.foodpass-kicker{font-size:11px;letter-spacing:2px;font-weight:900;color:#c9f4df}
+.foodpass-hero h1{font-size:clamp(30px,5vw,48px);margin:10px 0}
+.foodpass-hero p{max-width:650px;color:#e6f7ee;line-height:1.7}
+.foodpass-balance{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid #deebe3;border-radius:18px;padding:24px;margin:20px 0;box-shadow:0 8px 25px #10291d0a}
+.foodpass-balance-label{color:#68766f;font-size:13px;font-weight:700}
+.foodpass-amount{font-size:clamp(32px,5vw,44px);font-weight:900;color:#087f5b;margin-top:5px}
+.foodpass-status{font-size:12px;color:#68766f;margin-top:5px}
+.foodpass-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:18px 0 26px}
+.foodpass-plan{background:#fff;border:1px solid #e0ebe5;border-radius:17px;padding:22px;box-shadow:0 4px 15px #00000009;display:flex;flex-direction:column}
+.foodpass-plan.featured{border:2px solid #087f5b;box-shadow:0 8px 24px #087f5b18}
+.foodpass-plan h3{font-size:19px;margin-bottom:8px}
+.foodpass-price{font-size:30px;font-weight:900;color:#087f5b;margin:10px 0 3px}
+.foodpass-credit{font-size:13px;color:#59665f;margin-bottom:14px}
+.foodpass-perks{list-style:none;margin:10px 0 20px;flex:1}
+.foodpass-perks li{padding:7px 0;color:#4b5b52;font-size:13px;border-bottom:1px solid #f0f3f1}
+.foodpass-perks li:before{content:"✓";color:#087f5b;font-weight:900;margin-right:8px}
+.foodpass-plan button{width:100%}
+.foodpass-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:18px;align-items:start}
+.foodpass-panel{background:#fff;border:1px solid #e5ece7;border-radius:16px;padding:21px;margin-bottom:18px}
+.foodpass-panel h3{margin-bottom:14px}
+.foodpass-ledger-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid #edf1ee}
+.foodpass-ledger-row:last-child{border:0}
+.foodpass-ledger-type{font-weight:800;font-size:13px}
+.foodpass-ledger-meta{font-size:11px;color:#77827b;margin-top:4px}
+.foodpass-credit-text{color:#087f5b;font-weight:900}
+.foodpass-debit-text{color:#b42318;font-weight:900}
+.foodpass-notice{background:#f1f8f4;border-left:4px solid #087f5b;padding:13px 15px;border-radius:8px;color:#40564a;font-size:12px;line-height:1.6;margin:14px 0}
+.foodpass-parent-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.foodpass-parent-form button{grid-column:1/-1}
+.foodpass-empty{padding:20px;text-align:center;color:#78847c;font-size:13px}
+#foodpassWalletOption[hidden]{display:none!important}
+.foodpass-shortfall{font-size:13px;color:#a15c00;margin:8px 0}
+@media(max-width:760px){.foodpass-grid{grid-template-columns:1fr}.foodpass-parent-form{grid-template-columns:1fr}.foodpass-balance{align-items:flex-start}}
+
 </style>
 </head>
 
@@ -987,6 +1028,9 @@ footer button {
       onclick="showPage('cart')">
       Cart (<span id="cartCount">0</span>)
     </button>
+
+    <button data-page="wallet" onclick="showPage('wallet')">Food Pass</button>
+    <button class="foodpass-nav-balance" type="button" onclick="showPage('wallet')" aria-label="Open Cravora Food Pass wallet">Wallet <strong id="walletNavBalance">—</strong></button>
 
     <button data-page="orders"
       onclick="showPage('orders')">Orders</button>
@@ -1201,6 +1245,64 @@ footer button {
   </div>
 </section>
 
+<!-- CRAVORA FOOD PASS WALLET PAGE -->
+<section id="wallet" class="page">
+  <div class="foodpass-page">
+    <div class="foodpass-hero">
+      <div class="foodpass-kicker">CRAVORA MONTHLY MEMBERSHIP</div>
+      <h1>CRAVORA FOOD PASS</h1>
+      <p>Your monthly food wallet experience. Load funds securely, enjoy eligible Food Pass benefits and use your available balance for CRAVORA food orders.</p>
+    </div>
+    <div class="foodpass-balance">
+      <div>
+        <div class="foodpass-balance-label">CRAVORA WALLET BALANCE</div>
+        <div class="foodpass-amount" id="foodpassBalance">—</div>
+        <div class="foodpass-status" id="foodpassBalanceStatus">Sign in to retrieve your wallet balance.</div>
+      </div>
+      <button class="primary" type="button" onclick="refreshFoodPassWallet()">↻ Refresh balance</button>
+    </div>
+    <h2 class="section-title">Choose your Food Pass</h2>
+    <div class="foodpass-plans">
+      <article class="foodpass-plan">
+        <div class="foodpass-kicker" style="color:#087f5b">STUDENT PLAN</div>
+        <h3>Starter Student Pass</h3>
+        <div class="foodpass-price">₹999</div>
+        <div class="foodpass-credit">₹1,050 credited value · ₹51 bonus</div>
+        <ul class="foodpass-perks"><li>100% Free Delivery*</li><li>1-Tap Zero-UPI Checkout*</li><li>Unused balance rollover*</li></ul>
+        <button class="primary" type="button" onclick="subscribeFoodPass('PASS_STARTER_999')">Subscribe &amp; Load Wallet</button>
+      </article>
+      <article class="foodpass-plan featured">
+        <div class="foodpass-kicker" style="color:#087f5b">POPULAR PLAN</div>
+        <h3>Regular Foodie Pass</h3>
+        <div class="foodpass-price">₹1,999</div>
+        <div class="foodpass-credit">₹2,150 credited value · ₹151 bonus</div>
+        <ul class="foodpass-perks"><li>100% Free Delivery*</li><li>Priority Rider Dispatch*</li><li>1-Tap Zero-UPI Checkout*</li><li>Unused balance rollover*</li></ul>
+        <button class="primary" type="button" onclick="subscribeFoodPass('PASS_FOODIE_1999')">Subscribe &amp; Load Wallet</button>
+      </article>
+    </div>
+    <div class="foodpass-grid">
+      <div class="foodpass-panel">
+        <h3>Wallet Transaction History</h3>
+        <div id="foodpassLedger"><div class="foodpass-empty">Your verified wallet transactions will appear here after connecting the wallet service.</div></div>
+      </div>
+      <div>
+        <div class="foodpass-panel">
+          <h3>Parent-to-Student Top-Up</h3>
+          <p class="muted" style="font-size:13px;line-height:1.6">Parents can securely pay for a student's food wallet using a one-time payment link.</p>
+          <label for="foodpassTopupAmount">Top-up amount (₹1,000–₹5,000)</label>
+          <input id="foodpassTopupAmount" type="number" min="1000" max="5000" step="100" value="1000">
+          <label for="foodpassStudentContact">Student account email or phone</label>
+          <input id="foodpassStudentContact" type="text" placeholder="Student's registered email or phone">
+          <button class="primary" style="width:100%" type="button" onclick="generateFoodPassParentLink()">Generate Parent Top-Up Link</button>
+          <div id="foodpassParentLinkResult" class="muted" style="font-size:12px;margin-top:12px" aria-live="polite"></div>
+        </div>
+        <div class="foodpass-notice"><strong>Important:</strong> Food Pass is designed for eligible CRAVORA food purchases only. No cash withdrawal, bank transfer or peer-to-peer transfer is available. Unused balance rollover and benefits are subject to the approved programme terms.</div>
+      </div>
+    </div>
+    <p class="muted" style="font-size:11px;line-height:1.6">*Proposed benefits shown for product design. Availability, pricing, tax treatment and prepaid-funds structure must be approved before launch. This interface does not itself accept or store money.</p>
+  </div>
+</section>
+
 <!-- CART PAGE -->
 <section id="cart" class="page">
 
@@ -1251,6 +1353,13 @@ footer button {
 
   <div class="panel">
     <h3>Choose Payment Method</h3>
+
+    <label class="payment-option" id="foodpassWalletOption" hidden>
+      <input type="radio" name="payment" value="Cravora Wallet">
+      <strong>Cravora Wallet</strong> <span id="checkoutWalletBalance" class="muted"></span>
+      <div id="foodpassShortfall" class="foodpass-shortfall"></div>
+      <button type="button" onclick="showPage('wallet')">Top up wallet</button>
+    </label>
 
     <label class="payment-option">
       <input type="radio" name="payment" value="PhonePe" checked>
@@ -1743,6 +1852,7 @@ function showPage(id) {
   if (id === "orders") renderOrders();
   if (id === "checkout") updateCheckout();
   if (id === "profile") { loadProfile(); updateAuthView(); }
+  if (id === "wallet") refreshFoodPassWallet();
   if (id === "tracking") { refreshTrackingMap(); renderTrackingDetails(); }
   if (id === "instants") {
     renderInstants(); renderInstantCart(); renderInstantOrders();
@@ -2153,6 +2263,7 @@ function updateCheckout() {
   document.getElementById("taxCost").textContent = "₹" + b.tax;
   document.getElementById("discountCost").textContent = "−₹" + b.discount;
   document.getElementById("checkoutTotal").textContent = "Total: ₹" + b.total;
+  updateFoodPassCheckoutOption(b.total);
 }
 
 function applyCoupon() {
@@ -2177,6 +2288,27 @@ function placeOrder() {
   if (!p.address) { toast("Please save your delivery address first."); showPage("profile"); return; }
   const payment = document.querySelector('input[name="payment"]:checked').value;
   const bill = calculateBill();
+  if (payment === "Cravora Wallet") {
+    if (!foodPassWallet || foodPassWallet.balance_inr < bill.total) {
+      toast("Insufficient or unavailable wallet balance. Please refresh or top up.");
+      refreshFoodPassWallet(); return;
+    }
+    const idempotencyKey = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("crv-" + Date.now() + "-" + Math.random().toString(16).slice(2));
+    fetch(FOODPASS_API + "/orders/wallet-checkout", {
+      method:"POST", headers:{"Content-Type":"application/json",...foodPassAuthHeaders()},
+      credentials:"include", body:JSON.stringify({cart:cart.map(item=>({name:item.name,price:item.price,qty:item.qty,cuisine:item.cuisine})),idempotency_key:idempotencyKey})
+    }).then(async response => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || "Wallet checkout failed.");
+      cart=[]; saveCart(); couponDiscount=0;
+      localStorage.setItem("cravoraActiveOrderId",data.order_id);
+      document.getElementById("trackingStatus").textContent = "Order " + data.order_id + " — Accepted. Paid with CRAVORA Wallet.";
+      toast("Wallet order placed successfully!");
+      await refreshFoodPassWallet();
+      showPage("tracking");
+    }).catch(error => toast(error.message));
+    return;
+  }
   const order = {
     id:"CRV" + Date.now().toString().slice(-7), items:[...cart],
     foodCost:bill.food, deliveryCharge:bill.delivery, tax:bill.tax,
@@ -2571,6 +2703,139 @@ document.getElementById("globalSearch").addEventListener(
   }
 );
 
+
+/* CRAVORA FOOD PASS — frontend integration.
+   Wallet balances and transactions are fetched from the trusted backend only.
+   Required server endpoints:
+   GET  /api/wallet
+   POST /api/wallet/subscriptions/checkout {plan_id}
+   POST /api/wallet/parent-topup-link {amount_inr, student_identifier}
+   POST /api/orders/wallet-checkout {cart, idempotency_key}
+   The server must verify payment and perform atomic wallet debit + order creation.
+*/
+let foodPassWallet = null;
+const FOODPASS_API = "/api";
+
+function formatINR(value) {
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+function foodPassAuthHeaders() {
+  const token = localStorage.getItem("cravoraAccessToken");
+  return token ? {"Authorization":"Bearer " + token} : {};
+}
+async function refreshFoodPassWallet() {
+  const balanceEl = document.getElementById("foodpassBalance");
+  const statusEl = document.getElementById("foodpassBalanceStatus");
+  if (balanceEl) balanceEl.textContent = "—";
+  try {
+    const response = await fetch(FOODPASS_API + "/wallet", {
+      method:"GET", headers:foodPassAuthHeaders(), credentials:"include",
+      cache:"no-store"
+    });
+    if (response.status === 401) throw new Error("Please log in to view your wallet.");
+    if (!response.ok) throw new Error("Wallet service is not connected yet.");
+    const data = await response.json();
+    if (!Number.isInteger(data.balance_inr) || data.balance_inr < 0) throw new Error("The wallet service returned an invalid balance.");
+    foodPassWallet = data;
+    if (balanceEl) balanceEl.textContent = formatINR(data.balance_inr);
+    if (statusEl) statusEl.textContent = "Live balance from your CRAVORA account.";
+    const navBalance = document.getElementById("walletNavBalance");
+    if (navBalance) navBalance.textContent = formatINR(data.balance_inr);
+    renderFoodPassLedger(Array.isArray(data.transactions) ? data.transactions : []);
+    if (document.getElementById("checkout").classList.contains("active")) updateCheckout();
+  } catch (error) {
+    foodPassWallet = null;
+    if (balanceEl) balanceEl.textContent = "Unavailable";
+    if (statusEl) statusEl.textContent = error.message || "Unable to load wallet balance.";
+    const navBalance = document.getElementById("walletNavBalance");
+    if (navBalance) navBalance.textContent = "—";
+    renderFoodPassLedger([]);
+  }
+}
+function renderFoodPassLedger(transactions) {
+  const host = document.getElementById("foodpassLedger");
+  if (!host) return;
+  if (!transactions.length) {
+    host.innerHTML = '<div class="foodpass-empty">No verified transactions to display yet.</div>';
+    return;
+  }
+  const labels = {SUBSCRIPTION_TOPUP:"Subscription top-up",BONUS_CREDIT:"Bonus credited",ORDER_DEBIT:"Food order",ORDER_REFUND:"Order refund"};
+  host.innerHTML = transactions.map(tx => {
+    const positive = ["SUBSCRIPTION_TOPUP","BONUS_CREDIT","ORDER_REFUND"].includes(tx.type);
+    const amount = Number(tx.amount_inr);
+    return `<div class="foodpass-ledger-row"><div><div class="foodpass-ledger-type">${labels[tx.type] || "Wallet transaction"}</div><div class="foodpass-ledger-meta">${tx.created_at ? new Date(tx.created_at).toLocaleString() : ""}${tx.order_id ? " · Order " + tx.order_id : ""}</div></div><div class="${positive ? "foodpass-credit-text" : "foodpass-debit-text"}">${positive ? "+" : "−"}${formatINR(amount)}</div></div>`;
+  }).join("");
+}
+async function subscribeFoodPass(planId) {
+  if (localStorage.getItem("cravoraLoggedIn") !== "true") {
+    toast("Please log in before subscribing.");
+    showPage("profile"); showAuth("login"); return;
+  }
+  try {
+    const response = await fetch(FOODPASS_API + "/wallet/subscriptions/checkout", {
+      method:"POST", headers:{"Content-Type":"application/json",...foodPassAuthHeaders()},
+      credentials:"include", body:JSON.stringify({plan_id:planId})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || "Subscription checkout is not available.");
+    if (!data.checkout_url) throw new Error("Secure payment link was not returned by the server.");
+    window.location.assign(data.checkout_url);
+  } catch (error) { toast(error.message); }
+}
+async function generateFoodPassParentLink() {
+  const amount = Number(document.getElementById("foodpassTopupAmount").value);
+  const student = document.getElementById("foodpassStudentContact").value.trim();
+  const result = document.getElementById("foodpassParentLinkResult");
+  if (!Number.isInteger(amount) || amount < 1000 || amount > 5000) { result.textContent = "Enter an amount between ₹1,000 and ₹5,000."; return; }
+  if (!student) { result.textContent = "Enter the student's registered email or phone."; return; }
+  result.textContent = "Generating secure payment link…";
+  try {
+    const response = await fetch(FOODPASS_API + "/wallet/parent-topup-link", {
+      method:"POST", headers:{"Content-Type":"application/json",...foodPassAuthHeaders()},
+      credentials:"include", body:JSON.stringify({amount_inr:amount,student_identifier:student})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || "Could not generate payment link.");
+    if (!data.payment_url) throw new Error("The server did not return a payment link.");
+    result.innerHTML = "";
+    const link = document.createElement("a");
+    link.href = data.payment_url; link.target = "_blank"; link.rel = "noopener noreferrer";
+    link.textContent = "Open secure parent payment link";
+    result.appendChild(link);
+    const copy = document.createElement("button");
+    copy.type = "button"; copy.textContent = "Copy link"; copy.style.marginLeft = "8px";
+    copy.onclick = async () => { await navigator.clipboard.writeText(data.payment_url); toast("Payment link copied."); };
+    result.appendChild(copy);
+  } catch (error) { result.textContent = error.message; }
+}
+function updateFoodPassCheckoutOption(total) {
+  const option = document.getElementById("foodpassWalletOption");
+  const radio = option?.querySelector('input[name="payment"]');
+  const balanceText = document.getElementById("checkoutWalletBalance");
+  const shortfall = document.getElementById("foodpassShortfall");
+  if (!option || !radio) return;
+  option.hidden = !foodPassWallet;
+  if (!foodPassWallet) return;
+  const balance = foodPassWallet.balance_inr;
+  balanceText.textContent = "(" + formatINR(balance) + " available)";
+  if (balance >= total) {
+    shortfall.textContent = "Enough balance for this order.";
+    radio.disabled = false;
+    const phonepe = document.querySelector('input[name="payment"][value="PhonePe"]');
+    if (phonepe && !document.querySelector('input[name="payment"]:checked')) radio.checked = true;
+    if (phonepe && phonepe.checked) radio.checked = true;
+  } else {
+    shortfall.textContent = formatINR(total - balance) + " needed to pay with wallet.";
+    radio.disabled = true;
+    if (radio.checked) {
+      radio.checked = false;
+      const fallback = document.querySelector('input[name="payment"][value="PhonePe"]');
+      if (fallback) fallback.checked = true;
+    }
+  }
+}
+
+refreshFoodPassWallet();
 </script>
 
 </body>
