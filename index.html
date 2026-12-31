@@ -1027,6 +1027,53 @@ footer button {
  .cravora-header-search select{width:100%}
 }
 
+
+/* CRAVORA official wordmark: CRAV green + ORA black, joined with no gap */
+.cravora-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  color: #111111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1.35px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cravora-wordmark span { display: inline; }
+.cravora-wordmark span:first-child { color: #087f5b; }
+.cravora-wordmark span:last-child { color: #111111; }
+
+.cravora-brandline {
+  display: block;
+  margin-top: 3px;
+  padding: 0;
+  background: transparent;
+  color: #626c66;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .45px;
+  line-height: 1.25;
+  text-transform: none;
+  white-space: nowrap;
+}
+.signup-left .cravora-wordmark span:first-child { color: #087f5b; }
+.signup-left .cravora-wordmark span:last-child { color: #111111; }
+.signup-left .cravora-brandline { color: #626c66; }
+
+.cravora-brand .cravora-wordmark { font-size: 23px; }
+.cravora-brand .cravora-brandline {
+  font-size: 9px;
+  padding: 0;
+  margin-top: 3px;
+}
+@media (max-width: 760px) {
+  .cravora-brand .cravora-wordmark { font-size: 20px; }
+  .cravora-brand .cravora-brandline { font-size: 8px; }
+}
+
 </style>
 </head>
 
@@ -1036,7 +1083,7 @@ footer button {
 <div class="cravora-onboarding" id="cravoraOnboarding" aria-modal="true" role="dialog" aria-label="Welcome to CRAVORA">
   <div class="onboarding-track" id="onboardingTrack">
     <section class="onboarding-screen welcome-screen">
-      <div class="welcome-top-brand"><span class="cravora-wordmark"><span>CRAV</span><span>ORA</span><sup>®</sup></span><span class="cravora-brandline">EVERY CRAVING, DELIVERED</span></div>
+      <div class="welcome-top-brand"><span class="cravora-wordmark"><span>CRAV</span><span>ORA</span></span><span class="cravora-brandline">EVERY CRAVING, DELIVERED</span></div>
       <div class="welcome-copy">
         <div class="welcome-eyebrow">A NEW WAY TO SATISFY YOUR CRAVINGS</div>
         <h1>Join CRAVORA<span>.</span></h1>
@@ -1049,7 +1096,7 @@ footer button {
 
     <section class="onboarding-screen signup-screen">
       <div class="signup-left">
-        <div class="welcome-top-brand"><span class="cravora-wordmark"><span>CRAV</span><span>ORA</span><sup>®</sup></span><span class="cravora-brandline">EVERY CRAVING, DELIVERED</span></div>
+        <div class="welcome-top-brand"><span class="cravora-wordmark"><span>CRAV</span><span>ORA</span></span><span class="cravora-brandline">EVERY CRAVING, DELIVERED</span></div>
         <div class="signup-message">
           <div class="welcome-eyebrow">WELCOME TO THE TABLE</div>
           <h2>Your cravings.<br>One account.</h2>
@@ -1085,7 +1132,7 @@ footer button {
 <header class="cravora-clean-header">
   <div class="cravora-header-inner">
     <button class="cravora-brand" type="button" onclick="showPage('home')" aria-label="CRAVORA Home">
-      <span class="cravora-wordmark"><span>CRAV</span><span>ORA</span><sup>®</sup></span>
+      <span class="cravora-wordmark"><span>CRAV</span><span>ORA</span></span>
       <span class="cravora-brandline">EVERY CRAVING, DELIVERED</span>
     </button>
 
